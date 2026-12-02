@@ -118,7 +118,7 @@ With **Settings → Fire animation when choosing** turned on, the slice you pick
 
 ## Settings
 
-Right-click menu, background mode and key + right-click wheels, language (English, Turkish, Dutch, French), theme and accent colour, signed updates, external tools, offline translation language packs, downloads from a copied link and file conversion.
+Right-click menu, background mode and key + right-click wheels, fire animation, language (English, Turkish, Dutch, French), theme and accent colour, signed updates, offline translation language packs, downloads from a copied link, file conversion and the built-in tools. Every section folds open and closed.
 
 <p align="center">
   <img src="screenshots/settings-full.png" alt="Full GKR Studio settings window" width="620">
