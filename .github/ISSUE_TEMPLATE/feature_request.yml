@@ -12,7 +12,7 @@ body:
   - type: textarea
     id: idea
     attributes:
-      label: How could GKR Studio help?
+      label: How could GKR Forge help?
       description: For example a new slice on a wheel, a new format or a setting.
   - type: dropdown
     id: os

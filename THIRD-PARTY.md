@@ -1,6 +1,6 @@
 # Third-party software
 
-GKR Studio's own code is under the [MIT license](LICENSE). The release packages also contain separate programs and libraries that keep their own licenses.
+GKR Forge's own code is under the [MIT license](LICENSE). The release packages also contain separate programs and libraries that keep their own licenses.
 
 ## Programs bundled in the packages (run as separate processes)
 
@@ -10,7 +10,7 @@ GKR Studio's own code is under the [MIT license](LICENSE). The release packages 
 | yt-dlp | Unlicense | https://github.com/yt-dlp/yt-dlp |
 | Deno | MIT | https://github.com/denoland/deno |
 
-Their license texts are in `tools/LISANSLAR.txt` and `tools/FFmpeg-LICENSE.txt` (Windows) and `GKR Studio.app/Contents/Resources/licenses` (macOS).
+Their license texts are in `tools/LISANSLAR.txt` and `tools/FFmpeg-LICENSE.txt` (Windows) and `GKR Forge.app/Contents/Resources/licenses` (macOS).
 
 ## Libraries (NuGet)
 
@@ -23,6 +23,10 @@ Their license texts are in `tools/LISANSLAR.txt` and `tools/FFmpeg-LICENSE.txt` 
 | PdfPig | Apache-2.0 |
 | SharpCompress | MIT |
 | ZXing.Net | Apache-2.0 |
+
+## Font
+
+- Tangerine by Toshi Omagari, SIL Open Font License 1.1 (used for the app name and headings). The bundled copy adds the Turkish letters ş Ş ğ Ğ İ, built from the font's own letters and marks; the license text ships next to the app as `Tangerine-OFL.txt`.
 
 ## Downloaded on request
 

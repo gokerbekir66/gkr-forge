@@ -1,13 +1,15 @@
-<p align="center"><img src="screenshots/logo.png" alt="GKR Studio logo" width="160"></p>
+<p align="center"><img src="screenshots/logo.png" alt="GKR logo" width="160"></p>
 
-# GKR Studio
+# GKR Forge
 
-> Versions before 1.2.0 cannot update themselves to this release: install GKR Studio once with the links below (settings carry over).
+*by GKR Studio*
+
+> Versions before 1.2.0 cannot update themselves to this release: install GKR Forge once with the links below (settings carry over).
 
 Convert, edit and download files straight from a radial wheel — on **Windows** and **macOS**.
 
 <p align="center">
-  <img src="screenshots/wheel.png" alt="GKR Studio wheel for an image: Convert, Tools and Actions" width="380">
+  <img src="screenshots/wheel.png" alt="GKR Forge wheel for an image: Convert, Tools and Actions" width="380">
 </p>
 
 Right-click without a key opens the wheel above with three parts: **Convert**, **Tools** and **Actions**. With a key held you go straight to one part: **Shift** = Convert, **Ctrl** = Tools, **Alt** = Actions (Windows defaults; the keys can be changed in Settings).
@@ -48,30 +50,30 @@ The **Actions** wheel (Alt + right-click) is the same for every file type and al
 
 | Platform | Package |
 |---|---|
-| Windows 10/11 (64-bit) | [GKRStudio-win-x64.zip](https://github.com/gokerbekir66/gkrstudio-releases/releases/latest/download/GKRStudio-win-x64.zip) |
-| Mac with Apple silicon (M-series, A-series) | [GKRStudio-macos-arm64.zip](https://github.com/gokerbekir66/gkrstudio-releases/releases/latest/download/GKRStudio-macos-arm64.zip) |
-| Mac with Intel processor | [GKRStudio-macos-x64.zip](https://github.com/gokerbekir66/gkrstudio-releases/releases/latest/download/GKRStudio-macos-x64.zip) |
+| Windows 10/11 (64-bit) | [GKRStudio-win-x64.zip](https://github.com/gokerbekir66/gkr-forge/releases/latest/download/GKRStudio-win-x64.zip) |
+| Mac with Apple silicon (M-series, A-series) | [GKRStudio-macos-arm64.zip](https://github.com/gokerbekir66/gkr-forge/releases/latest/download/GKRStudio-macos-arm64.zip) |
+| Mac with Intel processor | [GKRStudio-macos-x64.zip](https://github.com/gokerbekir66/gkr-forge/releases/latest/download/GKRStudio-macos-x64.zip) |
 
 ### macOS: one-line install (recommended)
 
 Open **Terminal** and paste:
 
 ```bash
-curl -fsSL https://github.com/gokerbekir66/gkrstudio-releases/releases/latest/download/install-mac.sh | bash
+curl -fsSL https://github.com/gokerbekir66/gkr-forge/releases/latest/download/install-mac.sh | bash
 ```
 
-It picks the right package for your Mac, installs GKR Studio into Applications and starts it.
-Then enable GKR Studio in **System Settings → Privacy & Security → Accessibility**.
+It picks the right package for your Mac, installs GKR Forge into Applications and starts it.
+Then enable GKR Forge in **System Settings → Privacy & Security → Accessibility**.
 
 ### Windows: one-line install (recommended)
 
 Open **PowerShell** and paste:
 
 ```powershell
-irm https://github.com/gokerbekir66/gkrstudio-releases/releases/latest/download/install-windows.ps1 | iex
+irm https://github.com/gokerbekir66/gkr-forge/releases/latest/download/install-windows.ps1 | iex
 ```
 
-It installs GKR Studio in your user folder (no admin rights needed), adds it to the Start menu and starts it. Answer **Yes** on first start.
+It installs GKR Forge in your user folder (no admin rights needed), adds it to the Start menu and starts it. Answer **Yes** on first start.
 
 Or download the ZIP from the table above, extract it and run `GKRStudio.exe` (if SmartScreen appears: **More info → Run anyway**).
 
@@ -86,7 +88,7 @@ Or download the ZIP from the table above, extract it and run `GKRStudio.exe` (if
 - English, Turkish, Dutch and French
 - Signed automatic updates
 
-FFmpeg (GPL), yt-dlp and Deno are bundled in the Windows and macOS packages, so nothing else needs to be installed for downloads and media. Licenses and source links: `tools/LISANSLAR.txt` (Windows), `GKR Studio.app/Contents/Resources/licenses` (macOS).
+FFmpeg (GPL), yt-dlp and Deno are bundled in the Windows and macOS packages, so nothing else needs to be installed for downloads and media. Licenses and source links: `tools/LISANSLAR.txt` (Windows), `GKR Forge.app/Contents/Resources/licenses` (macOS).
 
 ## What's new
 
@@ -106,7 +108,7 @@ FFmpeg (GPL), yt-dlp and Deno are bundled in the Windows and macOS packages, so 
 | 1.3.0 | Offline translation with downloadable language packs |
 | 1.2.3 – 1.2.9 | Faster OCR with progress and time left, page choice, smaller OCR PDFs, Improve text, reliable in-app updates on Windows |
 
-All versions: [Releases](https://github.com/gokerbekir66/gkrstudio-releases/releases).
+All versions: [Releases](https://github.com/gokerbekir66/gkr-forge/releases).
 
 ## Fire animation 🔥
 
@@ -121,7 +123,7 @@ With **Settings → Fire animation when choosing** turned on, the slice you pick
 Right-click menu, background mode and key + right-click wheels, fire animation, language (English, Turkish, Dutch, French), theme and accent colour, signed updates, offline translation language packs, downloads from a copied link, file conversion and the built-in tools. Every section folds open and closed.
 
 <p align="center">
-  <img src="screenshots/settings-full.png" alt="Full GKR Studio settings window" width="620">
+  <img src="screenshots/settings-full.png" alt="Full GKR Forge settings window" width="620">
 </p>
 
 **Tools shown on the wheel:** untick any tool you never use and it disappears from the wheels. Tools are grouped by file type (image, video, audio, PDF) plus the actions.
@@ -132,7 +134,7 @@ Right-click menu, background mode and key + right-click wheels, fire animation, 
 
 ## Source code
 
-The complete source code of GKR Studio is in this repository, so anyone can see exactly what the app does.
+The complete source code of GKR Forge is in this repository, so anyone can see exactly what the app does.
 
 | Folder | Contents |
 |---|---|
@@ -155,7 +157,7 @@ What the app does and doesn't do:
 
 ## Help, feedback and license
 
-- Found a bug or have an idea? Open an [issue](https://github.com/gokerbekir66/gkrstudio-releases/issues/new/choose) — see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Found a bug or have an idea? Open an [issue](https://github.com/gokerbekir66/gkr-forge/issues/new/choose) — see [CONTRIBUTING.md](CONTRIBUTING.md).
 - Security problems: report them privately, see [SECURITY.md](SECURITY.md).
 - Accessibility: [ACCESSIBILITY.md](ACCESSIBILITY.md) · Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- GKR Studio is free and open source under the [MIT license](LICENSE). FFmpeg, yt-dlp, Deno and the libraries keep their own licenses: see [THIRD-PARTY.md](THIRD-PARTY.md).
+- GKR Forge is free and open source under the [MIT license](LICENSE). FFmpeg, yt-dlp, Deno and the libraries keep their own licenses: see [THIRD-PARTY.md](THIRD-PARTY.md).

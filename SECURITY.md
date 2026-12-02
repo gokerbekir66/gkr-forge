@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release gets security fixes. GKR Studio checks for updates automatically (Settings → Updates); please keep it on.
+Only the latest release gets security fixes. GKR Forge checks for updates automatically (Settings → Updates); please keep it on.
 
 | Version | Supported |
 |---|---|
@@ -14,7 +14,7 @@ Only the latest release gets security fixes. GKR Studio checks for updates autom
 - Every update is described by `update.json`, signed with ECDSA P-256 / SHA-256. The public key is built into the app, so a changed or fake update is refused.
 - Each package is also checked with its SHA-256 hash before it is installed.
 - ZIP and archive extraction blocks path escapes, links and zip bombs, and always extracts into a new folder.
-- GKR Studio never overwrites your files: results are saved next to the original with a new name.
+- GKR Forge never overwrites your files: results are saved next to the original with a new name.
 
 ## Reporting a vulnerability
 

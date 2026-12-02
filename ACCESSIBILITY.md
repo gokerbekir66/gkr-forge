@@ -1,6 +1,6 @@
 # Accessibility
 
-GKR Studio should be usable by as many people as possible. This page describes what works today, the known limits and how to report a barrier.
+GKR Forge should be usable by as many people as possible. This page describes what works today, the known limits and how to report a barrier.
 
 ## What is supported
 
@@ -24,4 +24,4 @@ GKR Studio should be usable by as many people as possible. This page describes w
 
 ## Report a barrier
 
-Open an [issue](https://github.com/gokerbekir66/gkrstudio-releases/issues) and describe what you tried, which assistive technology you use (and its version), your operating system and what went wrong. Barriers are treated as bugs.
+Open an [issue](https://github.com/gokerbekir66/gkr-forge/issues) and describe what you tried, which assistive technology you use (and its version), your operating system and what went wrong. Barriers are treated as bugs.

@@ -1,6 +1,6 @@
 # Code of conduct
 
-GKR Studio's issues and discussions are a place to report problems, ask questions and suggest ideas. Everyone is welcome, whatever their experience, language, background or identity.
+GKR Forge's issues and discussions are a place to report problems, ask questions and suggest ideas. Everyone is welcome, whatever their experience, language, background or identity.
 
 ## What we expect
 

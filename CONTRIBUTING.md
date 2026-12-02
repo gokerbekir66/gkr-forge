@@ -1,13 +1,13 @@
 # Contributing
 
-Thanks for helping make GKR Studio better! The full source code is in this repository under the [MIT license](LICENSE).
+Thanks for helping make GKR Forge better! The full source code is in this repository under the [MIT license](LICENSE).
 
 ## Report a bug
 
 1. Update to the latest version first (Settings → Check for updates) and see if the problem is still there.
-2. Search the [issues](https://github.com/gokerbekir66/gkrstudio-releases/issues) to see if it was already reported.
+2. Search the [issues](https://github.com/gokerbekir66/gkr-forge/issues) to see if it was already reported.
 3. Open a new issue with the **Bug report** template and include:
-   - GKR Studio version (Settings → Updates) and Windows or macOS version;
+   - GKR Forge version (Settings → Updates) and Windows or macOS version;
    - the file type and the wheel slice you used (e.g. PDF → Convert → DOCX);
    - what you expected and what happened, with a screenshot if possible;
    - on macOS, the last lines of `~/Library/Logs/GKRStudio.log`.
