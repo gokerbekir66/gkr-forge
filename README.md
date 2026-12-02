@@ -124,6 +124,12 @@ Right-click menu, background mode and key + right-click wheels, fire animation, 
   <img src="screenshots/settings-full.png" alt="Full GKR Studio settings window" width="620">
 </p>
 
+**Tools shown on the wheel:** untick any tool you never use and it disappears from the wheels. Tools are grouped by file type (image, video, audio, PDF) plus the actions.
+
+<p align="center">
+  <img src="screenshots/settings-wheel-tools.png" alt="Tools shown on the wheel: a checkbox for every tool, grouped by image, video, audio, PDF and actions" width="620">
+</p>
+
 ## Source code
 
 The complete source code of GKR Studio is in this repository, so anyone can see exactly what the app does.
