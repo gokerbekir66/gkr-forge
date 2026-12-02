@@ -40,7 +40,7 @@ public sealed class SettingsWindow : Window
 
     public SettingsWindow()
     {
-        Title = "GKR Studio";
+        Title = "GKR Forge";
         Icon = Assets.Icon();
         Width = 720; Height = 820; MinWidth = 560;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -92,7 +92,7 @@ public sealed class SettingsWindow : Window
     {
         var body = new StackPanel { Spacing = 8 };
         foreach (var c in children) body.Children.Add(c);
-        var heading = new TextBlock { Text = L.T(title), FontSize = 15, FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        var heading = new TextBlock { Text = L.T(title), FontFamily = AppTheme.TitleFont, FontSize = 30, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center };
         var chevron = new TextBlock { FontSize = 13, Opacity = 0.6, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 2, 0) };
         var header = new DockPanel { Background = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.Hand), Focusable = true };
         DockPanel.SetDock(chevron, Dock.Right);
@@ -143,14 +143,17 @@ public sealed class SettingsWindow : Window
         DockPanel.SetDock(logo, Dock.Left);
         header.Children.Add(logo);
         var ht = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        ht.Children.Add(new TextBlock { Text = "GKR Studio", FontSize = 24, FontWeight = FontWeight.Bold });
+        var titleRow = new StackPanel { Orientation = Orientation.Horizontal };
+        titleRow.Children.Add(new TextBlock { Text = "GKR Forge", FontFamily = AppTheme.TitleFont, FontSize = 48, FontWeight = FontWeight.Bold, Margin = new Thickness(0, -10, 0, 0) });
+        titleRow.Children.Add(new TextBlock { Text = L.T("bir GKR Studio uygulaması"), FontSize = 12, Opacity = 0.6, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(10, 0, 0, 10) });
+        ht.Children.Add(titleRow);
         ht.Children.Add(Muted("Görsel ve medya dönüştürme, panodaki linkten video/ses/resim indirme — Gezgin sağ tık menüsünden."));
         header.Children.Add(ht);
         body.Children.Add(header);
 
         body.Children.Add(Card("Finder menüsü", finderStatus,
             Row(Btn("Finder'a ekle", () => { ShellIntegration.Register(); Refresh(); }, true), Btn("Finder'dan kaldır", () => { ShellIntegration.Unregister(); Refresh(); })),
-            Muted("Finder'da dosyaya sağ tıklayın → Hızlı İşlemler → GKR Studio (Dönüştür / Araçlar / İşlemler). Görünmezse: Sistem Ayarları → Gizlilik ve Güvenlik → Uzantılar → Finder.")));
+            Muted("Finder'da dosyaya sağ tıklayın → Hızlı İşlemler → GKR Forge (Dönüştür / Araçlar / İşlemler). Görünmezse: Sistem Ayarları → Gizlilik ve Güvenlik → Uzantılar → Finder.")));
 
         foreach (var (combo, value) in new[] { (convert, prefs.ConvertModifier), (tools, prefs.ToolsModifier), (actions, prefs.ActionsModifier) })
             Fill(combo, Settings.ModifierChoices.Select(m => (m, Settings.ModifierName(m))), value);
@@ -207,7 +210,7 @@ public sealed class SettingsWindow : Window
             var files = e.Data.GetFiles()?.Select(f => f.TryGetLocalPath()).Where(p => p != null).Select(p => p!).ToList();
             if (files is { Count: > 0 }) MenuHost.ShowForFiles(files);
         });
-        body.Children.Add(Card("Dosya dönüştür", drop, Btn("Dosya seç…", async () => { var f = await Pickers.Files(L.T("GKR Studio — dosya seçin")); if (f.Length > 0) MenuHost.ShowForFiles(f); })));
+        body.Children.Add(Card("Dosya dönüştür", drop, Btn("Dosya seç…", async () => { var f = await Pickers.Files(L.T("GKR Forge — dosya seçin")); if (f.Length > 0) MenuHost.ShowForFiles(f); })));
 
         feed.Text = string.IsNullOrWhiteSpace(prefs.UpdateFeed) ? Updater.DefaultFeed : prefs.UpdateFeed;
         feed.LostFocus += (_, _) => Save();
@@ -294,7 +297,7 @@ public sealed class SettingsWindow : Window
         });
         residentStatus.Text = L.T(Resident.IsRunning() ? "● Arka planda çalışıyor (menü çubuğunda GKR simgesi)." : "○ Arka planda çalışmıyor.");
         axStatus.Text = OperatingSystem.IsMacOS() && !MacInput.AXIsProcessTrusted()
-            ? L.T("⚠ Tuş + sağ tık ve kısayollar için Erişilebilirlik izni gerekli: Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik → GKR Studio'yı açın.")
+            ? L.T("⚠ Tuş + sağ tık ve kısayollar için Erişilebilirlik izni gerekli: Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik → GKR Forge'u açın.")
             : L.T("● Erişilebilirlik izni var.");
         toolList.Children.Clear();
         foreach (var (name, path) in new[] { ("ffmpeg", Tools.Ffmpeg), ("yt-dlp", Tools.YtDlp), ("deno", Tools.Deno), ("tesseract", Tools.Tesseract), ("LibreOffice", OfficeBridge.Soffice) })
@@ -329,7 +332,7 @@ public sealed class SettingsWindow : Window
     {
         var p = Preferences.Load();
         if (p.FirstRunDone) return;
-        bool yes = await Ask.YesNo(L.T("GKR Studio'ya hoş geldiniz!\n\nŞunlar kurulsun mu?\n• Finder Hızlı İşlemler menüsü\n• Oturum açılınca arka planda başlatma\n• Şimdi arka planda başlatma (menü çubuğu, Shift/Ctrl/Option + sağ tık)\n\nHepsi Ayarlar'dan değiştirilebilir."));
+        bool yes = await Ask.YesNo(L.T("GKR Forge'a hoş geldiniz!\n\nŞunlar kurulsun mu?\n• Finder Hızlı İşlemler menüsü\n• Oturum açılınca arka planda başlatma\n• Şimdi arka planda başlatma (menü çubuğu, Shift/Ctrl/Option + sağ tık)\n\nHepsi Ayarlar'dan değiştirilebilir."));
         try
         {
             if (yes)
@@ -339,7 +342,7 @@ public sealed class SettingsWindow : Window
                 Resident.StartInBackground();
                 if (OperatingSystem.IsMacOS() && !MacInput.AXIsProcessTrusted())
                 {
-                    await Ask.Info(L.T("Tuş + sağ tık ve kısayollar için Erişilebilirlik izni gerekiyor. Açılan pencerede GKR Studio'yı etkinleştirin."));
+                    await Ask.Info(L.T("Tuş + sağ tık ve kısayollar için Erişilebilirlik izni gerekiyor. Açılan pencerede GKR Forge'u etkinleştirin."));
                     MacInput.OpenAccessibilitySettings();
                 }
             }

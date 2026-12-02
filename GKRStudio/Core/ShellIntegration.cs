@@ -14,6 +14,8 @@ public static class ShellIntegration
     private const string FolderBackgroundKey = @"Software\Classes\Directory\Background\shell\" + VerbName;
     private const string DesktopBackgroundKey = @"Software\Classes\DesktopBackground\shell\" + VerbName;
 
+    private const string AppName = "GKR Forge";
+
     private static string Exe => Environment.ProcessPath ?? throw new InvalidOperationException("Uygulama yolu bulunamadı.");
 
     public static void Register()
@@ -24,7 +26,7 @@ public static class ShellIntegration
         // Shown for every file; the wheel itself decides (from the extension) which tools fit.
         using (var key = Registry.CurrentUser.CreateSubKey(FilesKey))
         {
-            key.SetValue("MUIVerb", "GKR Studio");
+            key.SetValue("MUIVerb", AppName);
             key.SetValue("Icon", icon);
             key.DeleteValue("AppliesTo", throwOnMissingValue: false); // older versions limited it to media files
             key.SetValue("MultiSelectModel", "Player");
@@ -35,7 +37,7 @@ public static class ShellIntegration
         foreach (var path in new[] { FolderBackgroundKey, DesktopBackgroundKey })
         {
             using var key = Registry.CurrentUser.CreateSubKey(path);
-            key.SetValue("MUIVerb", L.T("GKR Studio: Panodaki linki indir"));
+            key.SetValue("MUIVerb", L.T("GKR Forge: Panodaki linki indir"));
             key.SetValue("Icon", icon);
             using var cmd = key.CreateSubKey("command");
             cmd.SetValue("", $"\"{exe}\" --background \"%V\"");
@@ -56,7 +58,8 @@ public static class ShellIntegration
         string? command = Registry.CurrentUser.OpenSubKey(FilesKey + @"\command")?.GetValue("") as string;
         bool background = Registry.CurrentUser.OpenSubKey(FolderBackgroundKey + @"\command") != null;
         if (command == null && !background) return RegistrationState.NotRegistered;
-        if (command != null && background && command.Contains(Exe, StringComparison.OrdinalIgnoreCase)) return RegistrationState.Registered;
+        string? verb = Registry.CurrentUser.OpenSubKey(FilesKey)?.GetValue("MUIVerb") as string;
+        if (command != null && background && command.Contains(Exe, StringComparison.OrdinalIgnoreCase) && verb == AppName) return RegistrationState.Registered;
         return RegistrationState.Stale;
     }
 

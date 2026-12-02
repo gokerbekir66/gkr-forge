@@ -136,7 +136,7 @@ public sealed class RadialMenuVisual : Grid
         var center = new StackPanel { Width = 150, IsHitTestVisible = false };
         center.Children.Add(new TextBlock
         {
-            Text = title, Foreground = TextBrush, FontSize = 17, FontWeight = FontWeights.SemiBold,
+            Text = title, Foreground = TextBrush, FontFamily = Theme.TitleFont, FontSize = 32, FontWeight = FontWeights.Bold,
             TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap,
         });
         if (!string.IsNullOrEmpty(subtitle))
@@ -543,7 +543,7 @@ public sealed class RadialMenuWindow : Window
         ShowLevel((title, subtitle, actions), animate: false);
 
         Content = root;
-        Title = "GKR Studio";
+        Title = "GKR Forge";
         WindowStyle = WindowStyle.None;
         AllowsTransparency = true;
         Background = Brushes.Transparent;

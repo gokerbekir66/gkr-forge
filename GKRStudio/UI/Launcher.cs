@@ -17,7 +17,7 @@ public static class Launcher
 
         var answer = MessageBox.Show(
             L.F("Bu işlem için {0} gerekli ama bulunamadı.\n\nAyarlar penceresini açıp \"Eksik araçları kur\" düğmesiyle kurmak ister misiniz?", missing),
-            "GKR Studio", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            "GKR Forge", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (answer == MessageBoxResult.Yes) App.ShowSettings();
         else ShutdownIfIdle();
         return false;

@@ -127,13 +127,13 @@ public static class Resident
         tray = new Forms.NotifyIcon
         {
             Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!),
-            Text = L.T("GKR Studio — arka planda"),
+            Text = L.T("GKR Forge — arka planda"),
             ContextMenuStrip = menu,
             Visible = true,
         };
         tray.DoubleClick += (_, _) => Ui(App.ShowSettings);
         var p = Prefs();
-        tray.ShowBalloonTip(2500, L.T("GKR Studio arka planda"), L.F("{0}+sağ tık: Dönüştür · {1}+sağ tık: Araçlar · {2}+sağ tık: İşlemler", p.ConvertModifier, p.ToolsModifier, p.ActionsModifier), Forms.ToolTipIcon.None);
+        tray.ShowBalloonTip(2500, L.T("GKR Forge arka planda"), L.F("{0}+sağ tık: Dönüştür · {1}+sağ tık: Araçlar · {2}+sağ tık: İşlemler", p.ConvertModifier, p.ToolsModifier, p.ActionsModifier), Forms.ToolTipIcon.None);
     }
 
     private static void Ui(Action a) => Application.Current.Dispatcher.BeginInvoke(a);
@@ -285,7 +285,7 @@ public static class Resident
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(ex.Message, "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         });
         return true;

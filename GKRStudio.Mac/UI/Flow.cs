@@ -40,7 +40,7 @@ public static class MenuHost
         }
         actions = MacOnly(prefs.Filter(actions));
 
-        string title = kind is InputKind.Mixed or InputKind.Unsupported && mode == Catalog.Mode.All ? "GKR Studio" : Catalog.ModeTitle(mode);
+        string title = kind is InputKind.Mixed or InputKind.Unsupported && mode == Catalog.Mode.All ? "GKR Forge" : Catalog.ModeTitle(mode);
         string subtitle = Catalog.Describe(kind, kind is InputKind.Mixed or InputKind.Unsupported ? paths.Count : inputs.Count);
         if (actions.Count == 0) subtitle += "\n" + L.F("Bu tür için {0} yok", Catalog.ModeTitle(mode).ToLowerInvariant());
         Show(title, subtitle, paths.Count, actions, new WheelContext(inputs.Count > 0 ? inputs : paths, paths, outputDir, link));
@@ -49,7 +49,7 @@ public static class MenuHost
     public static void ShowForBackground(string directory)
     {
         var link = ClipboardReader.ReadLink();
-        string title = link == null ? "GKR Studio" : L.T("İndir");
+        string title = link == null ? "GKR Forge" : L.T("İndir");
         string subtitle = link == null ? L.T("Panoda link yok") : KindText(link);
         Show(title, subtitle, 0, MacOnly(Preferences.Load().Filter(Catalog.ForBackground(link))), new WheelContext([], [], directory, link));
     }
@@ -91,7 +91,7 @@ public static class ActionFlow
                 case Catalog.OpenSettings: App.ShowSettings(); return;
                 case Catalog.PickFiles:
                 {
-                    var files = await Pickers.Files(L.T("GKR Studio — dosya seçin"), ctx.OutputDir);
+                    var files = await Pickers.Files(L.T("GKR Forge — dosya seçin"), ctx.OutputDir);
                     if (files.Length > 0) MenuHost.ShowForFiles(files); else AppHost.ShutdownIfIdle();
                     return;
                 }
@@ -240,9 +240,9 @@ public static class ParamDialog
         var tcs = new TaskCompletionSource<Dictionary<string, string>?>();
         var readers = new Dictionary<string, Func<string>>();
         var choices = new Dictionary<string, List<RadioButton>>();
-        var w = new Window { Title = "GKR Studio — " + L.T(title), Width = 440, SizeToContent = SizeToContent.Height, CanResize = false, Topmost = true, WindowStartupLocation = WindowStartupLocation.CenterScreen, Icon = Assets.Icon() };
+        var w = new Window { Title = "GKR Forge — " + L.T(title), Width = 440, SizeToContent = SizeToContent.Height, CanResize = false, Topmost = true, WindowStartupLocation = WindowStartupLocation.CenterScreen, Icon = Assets.Icon() };
         var panel = new StackPanel { Margin = new Thickness(22), Spacing = 6 };
-        panel.Children.Add(new TextBlock { Text = L.T(title), FontSize = 16, FontWeight = FontWeight.SemiBold });
+        panel.Children.Add(new TextBlock { Text = L.T(title), FontFamily = AppTheme.TitleFont, FontSize = 30, FontWeight = FontWeight.Bold });
         if (description != null) panel.Children.Add(new TextBlock { Text = L.T(description), TextWrapping = TextWrapping.Wrap, Opacity = 0.75, Margin = new Thickness(0, 0, 0, 8) });
         Control? focus = null;
         foreach (var field in fields)
@@ -357,7 +357,7 @@ public static class RegionPicker
         };
         overlay.PointerReleased += (_, _) => dragging = false;
 
-        var win = new Window { Title = "GKR Studio — " + L.T(title), Width = 960, Height = 680, Topmost = true, WindowStartupLocation = WindowStartupLocation.CenterScreen, Icon = Assets.Icon() };
+        var win = new Window { Title = "GKR Forge — " + L.T(title), Width = 960, Height = 680, Topmost = true, WindowStartupLocation = WindowStartupLocation.CenterScreen, Icon = Assets.Icon() };
         var cancel = new Button { Content = L.T("İptal") };
         ok.Click += (_, _) => { tcs.TrySetResult(result); win.Close(); };
         cancel.Click += (_, _) => win.Close();
@@ -393,7 +393,7 @@ public sealed class ProgressWindow : Window
 
     public ProgressWindow(Job job)
     {
-        Title = "GKR Studio";
+        Title = "GKR Forge";
         Icon = Assets.Icon();
         Width = 520;
         SizeToContent = SizeToContent.Height;
@@ -502,11 +502,11 @@ public sealed class ShortcutsWindow : Window
         var rows = new (string, string)[]
         {
             (Wheel(p.ConvertModifier), "Dönüştür tekerleği"), (Wheel(p.ToolsModifier), "Araçlar tekerleği"), (Wheel(p.ActionsModifier), "İşlemler tekerleği"),
-            ("Finder → " + L.T("Hızlı İşlemler") + " → GKR Studio", "Hepsi bir arada tekerlek"),
+            ("Finder → " + L.T("Hızlı İşlemler") + " → GKR Forge", "Hepsi bir arada tekerlek"),
             ("⌃ Control + ⌥ Option + L", "Panodaki linki indir"), ("3× ⌃ / ⌥ / ⇧", "Bu kısayol penceresi"),
             (L.T("Sol tık"), "Seç"), ("1 – 9", "Hızlı seçim"), (L.T("Tuşu bırak"), "Kapat (tuşla açıldıysa)"), ("Esc", "Kapat / geri"),
         };
-        Title = "GKR Studio — " + L.T("Kısayollar");
+        Title = "GKR Forge — " + L.T("Kısayollar");
         SystemDecorations = SystemDecorations.None;
         TransparencyLevelHint = [WindowTransparencyLevel.Transparent];
         Background = Brushes.Transparent;
@@ -524,7 +524,7 @@ public sealed class ShortcutsWindow : Window
             grid.Children.Add(key); grid.Children.Add(desc);
         }
         var stack = new StackPanel { Spacing = 10 };
-        stack.Children.Add(new TextBlock { Text = L.T("GKR Studio kısayolları"), FontSize = 17, FontWeight = FontWeight.Bold, Foreground = Brushes.White });
+        stack.Children.Add(new TextBlock { Text = L.T("GKR Forge kısayolları"), FontFamily = AppTheme.TitleFont, FontSize = 32, FontWeight = FontWeight.Bold, Foreground = Brushes.White });
         stack.Children.Add(grid);
         Content = new Border { Background = new SolidColorBrush(Color.Parse("#1F232B")), CornerRadius = new CornerRadius(14), Padding = new Thickness(24, 20), Margin = new Thickness(20), Child = stack };
         KeyDown += (_, e) => { if (e.Key is Key.Escape or Key.Enter or Key.Space) SafeClose(); };
@@ -563,7 +563,7 @@ public sealed class FloatShelf : Window
 
     private FloatShelf()
     {
-        Title = L.T("GKR Studio — Raf");
+        Title = L.T("GKR Forge — Raf");
         Icon = Assets.Icon();
         Width = 300; Height = 380; Topmost = true;
         list.DoubleTapped += (_, _) => { if (list.SelectedItem is ListBoxItem { Tag: string p }) AppHost.Open(p, reveal: true); };
@@ -594,7 +594,7 @@ public static class UpdateFlow
             UpdateInfo? info;
             try { info = await Updater.CheckAsync(feed); }
             catch (Exception ex) { if (!silent) await Ask.Info(L.T("Güncelleme denetlenemedi: ") + ex.Message); return; }
-            if (info == null) { if (!silent) await Ask.Info(L.F("GKR Studio güncel (sürüm {0}).", Updater.Current)); return; }
+            if (info == null) { if (!silent) await Ask.Info(L.F("GKR Forge güncel (sürüm {0}).", Updater.Current)); return; }
             string text = L.F("Yeni sürüm hazır: {0} (şu an {1}).", info.Version, Updater.Current) + (info.Notes.Length > 0 ? "\n\n" + info.Notes : "") + "\n\n" + L.T("Şimdi indirip kurulsun mu? Uygulama yeniden başlayacak.");
             if (!await Ask.YesNo(text)) return;
             Toast.Show(L.F("Güncelleme indiriliyor ({0})…", info.Version));
@@ -617,7 +617,7 @@ public static class Confirm
     public static Task<bool> Ask(string text)
     {
         var tcs = new TaskCompletionSource<bool>();
-        var w = new Window { Title = "GKR Studio", Width = 440, SizeToContent = SizeToContent.Height, CanResize = false, Topmost = true, WindowStartupLocation = WindowStartupLocation.CenterScreen, Icon = Assets.Icon() };
+        var w = new Window { Title = "GKR Forge", Width = 440, SizeToContent = SizeToContent.Height, CanResize = false, Topmost = true, WindowStartupLocation = WindowStartupLocation.CenterScreen, Icon = Assets.Icon() };
         var panel = new StackPanel { Margin = new Thickness(22), Spacing = 12 };
         panel.Children.Add(new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap });
         var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Spacing = 8 };

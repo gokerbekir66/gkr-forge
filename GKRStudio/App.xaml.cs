@@ -40,7 +40,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ex.Message, "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
     }
@@ -57,7 +57,7 @@ public partial class App : Application
 
     private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        MessageBox.Show(e.Exception.Message, "GKR Studio — beklenmeyen hata", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show(e.Exception.Message, "GKR Forge — beklenmeyen hata", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }
 }

@@ -26,7 +26,7 @@ public sealed class ShortcutsWindow : Window
     private ShortcutsWindow()
     {
         var p = Preferences.Load();
-        Title = "GKR Studio — " + L.T("Kısayollar");
+        Title = "GKR Forge — " + L.T("Kısayollar");
         WindowStyle = WindowStyle.None;
         AllowsTransparency = true;
         Background = Brushes.Transparent;
@@ -51,7 +51,7 @@ public sealed class ShortcutsWindow : Window
                 (Wheel(p.ConvertModifier), "Dönüştür tekerleği"),
                 (Wheel(p.ToolsModifier), "Araçlar tekerleği"),
                 (Wheel(p.ActionsModifier), "İşlemler tekerleği"),
-                ("Sağ tık → GKR Studio", "Hepsi bir arada tekerlek"),
+                ("Sağ tık → GKR Forge", "Hepsi bir arada tekerlek"),
                 (p.LinkHotkeyEnabled ? "Ctrl + Alt + L" : "Ctrl + Alt + L (kapalı)", "Panodaki linki indir"),
                 ("3× Ctrl / Alt / Shift", "Bu kısayol penceresi"),
             ]),
@@ -99,7 +99,7 @@ public sealed class ShortcutsWindow : Window
         var close = new TextBlock { Text = "Esc", Foreground = R("Muted"), FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
         DockPanel.SetDock(close, Dock.Right);
         title.Children.Add(close);
-        title.Children.Add(new TextBlock { Text = L.T("GKR Studio kısayolları"), FontSize = 17, FontWeight = FontWeights.Bold, Foreground = R("Fg") });
+        title.Children.Add(new TextBlock { Text = L.T("GKR Forge kısayolları"), FontFamily = Theme.TitleFont, FontSize = 32, FontWeight = FontWeights.Bold, Foreground = R("Fg") });
 
         var stack = new StackPanel();
         stack.Children.Add(title);

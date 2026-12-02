@@ -14,8 +14,10 @@
     <AssemblyName>GKRStudio</AssemblyName>
     <RootNamespace>GKRStudio</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.3.11</Version>
-    <Product>GKR Studio</Product>
+    <Version>1.3.12</Version>
+    <Product>GKR Forge</Product>
+    <AssemblyTitle>GKR Forge</AssemblyTitle>
+    <Company>GKR Studio</Company>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
     <!-- Never embed the local folder path in the binaries: map it to a neutral root and embed the PDB. -->
@@ -27,6 +29,10 @@
   <ItemGroup>
     <Resource Include="Assets\logo.png" />
     <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\Fonts\Tangerine-Regular.ttf" />
+    <Resource Include="Assets\Fonts\Tangerine-Bold.ttf" />
+    <!-- SIL OFL: the license travels with every copy of the font -->
+    <None Include="Assets\Fonts\Tangerine-OFL.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="Tangerine-OFL.txt" />
   </ItemGroup>
 
   <ItemGroup>

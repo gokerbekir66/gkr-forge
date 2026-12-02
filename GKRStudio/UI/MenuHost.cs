@@ -32,7 +32,7 @@ public static class MenuHost
         }
         actions = prefs.Filter(actions);
 
-        string title = kind is InputKind.Mixed or InputKind.Unsupported && mode == Catalog.Mode.All ? "GKR Studio" : Catalog.ModeTitle(mode);
+        string title = kind is InputKind.Mixed or InputKind.Unsupported && mode == Catalog.Mode.All ? "GKR Forge" : Catalog.ModeTitle(mode);
         string subtitle = Catalog.Describe(kind, kind is InputKind.Mixed or InputKind.Unsupported ? paths.Count : inputs.Count);
         if (actions.Count == 0) subtitle = subtitle + "\n" + L.F("Bu tür için {0} yok", Catalog.ModeTitle(mode).ToLowerInvariant());
 
@@ -44,7 +44,7 @@ public static class MenuHost
     public static void ShowForBackground(string directory)
     {
         var link = ClipboardReader.ReadLink();
-        string title = link == null ? "GKR Studio" : L.T("İndir");
+        string title = link == null ? "GKR Forge" : L.T("İndir");
         string subtitle = link == null ? L.T("Panoda link yok") : Shorten(link.Url);
         Show(title, subtitle, 0, Preferences.Load().Filter(Catalog.ForBackground(link)), new WheelContext([], [], directory, link));
     }

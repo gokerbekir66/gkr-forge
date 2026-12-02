@@ -23,7 +23,7 @@ public static class Tools
         var dirs = new List<string>
         {
             LocalToolsDir,                                                       // user-installed/updated copies win (the bundle is signed, read-only)
-            Path.Combine(AppContext.BaseDirectory, "tools"),                     // bundled: GKR Studio.app/Contents/MacOS/tools
+            Path.Combine(AppContext.BaseDirectory, "tools"),                     // bundled: GKR Forge.app/Contents/MacOS/tools
             Path.Combine(AppContext.BaseDirectory, "..", "Resources", "tools"),
             "/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin",       // Finder/login items get a minimal PATH
         };
@@ -52,7 +52,7 @@ public static class Tools
     {
         Directory.CreateDirectory(LocalToolsDir);
         using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromMinutes(10) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("GKR Studio");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("GKR Forge");
         if (YtDlp == null)
         {
             status("yt-dlp indiriliyor…");

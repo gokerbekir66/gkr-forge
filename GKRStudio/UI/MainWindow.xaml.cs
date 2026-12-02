@@ -86,8 +86,8 @@ public partial class MainWindow : Window
     {
         var p = Preferences.Load();
         if (p.FirstRunDone) return;
-        var answer = MessageBox.Show(this, L.T("GKR Studio'ya hoş geldiniz!\n\nŞunlar kurulsun mu?\n• Sağ tık menüsü\n• Windows açılınca arka planda başlatma\n• Şimdi arka planda başlatma (Shift/Ctrl/Alt + sağ tık tekerlekleri)\n\nHepsi Ayarlar'dan değiştirilebilir."),
-            "GKR Studio", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        var answer = MessageBox.Show(this, L.T("GKR Forge'a hoş geldiniz!\n\nŞunlar kurulsun mu?\n• Sağ tık menüsü\n• Windows açılınca arka planda başlatma\n• Şimdi arka planda başlatma (Shift/Ctrl/Alt + sağ tık tekerlekleri)\n\nHepsi Ayarlar'dan değiştirilebilir."),
+            "GKR Forge", MessageBoxButton.YesNo, MessageBoxImage.Question);
         try
         {
             if (answer == MessageBoxResult.Yes)
@@ -100,7 +100,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, ex.Message, "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         loadingPrefs = true; AutostartBox.IsChecked = Preferences.Load().StartWithWindows; loadingPrefs = false;
         RefreshAll();
@@ -346,7 +346,7 @@ public partial class MainWindow : Window
             row.Children.Add(new TextBlock { Text = pack.Name, VerticalAlignment = VerticalAlignment.Center });
             button.Click += async (_, _) =>
             {
-                if (pack.Installed) { try { LanguagePacks.Remove(pack); } catch (Exception ex) { MessageBox.Show(this, ex.Message, "GKR Studio"); } RefreshPacks(); return; }
+                if (pack.Installed) { try { LanguagePacks.Remove(pack); } catch (Exception ex) { MessageBox.Show(this, ex.Message, "GKR Forge"); } RefreshPacks(); return; }
                 downloading.Add(pack.Id);
                 button.IsEnabled = false;
                 try
@@ -354,7 +354,7 @@ public partial class MainWindow : Window
                     await Task.Run(() => LanguagePacks.InstallAsync(pack,
                         f => Dispatcher.BeginInvoke(() => status.Text = L.F("İndiriliyor… %{0}", (int)(f * 100))), _ => { }, CancellationToken.None));
                 }
-                catch (Exception ex) { MessageBox.Show(this, L.T("Hata: ") + ex.Message, "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Error); }
+                catch (Exception ex) { MessageBox.Show(this, L.T("Hata: ") + ex.Message, "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Error); }
                 finally { downloading.Remove(pack.Id); RefreshPacks(); }
             };
             PackList.Children.Add(row);

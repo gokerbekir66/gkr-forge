@@ -1,3 +1,5 @@
+# OLD (up to 1.3.11): built the former icons from gkr-artwork.jpg. Since 1.3.12 the icons come from tools/IconMaker
+# (dotnet run --project tools/IconMaker -- GKRStudio/Assets assets).
 # Builds GKR Studio app icons from the source artwork: logo.png (1024, rounded tile, transparent corners) and app.ico.
 param([string]$Source, [string]$AssetsDir)
 Add-Type -AssemblyName System.Drawing

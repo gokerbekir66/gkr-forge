@@ -22,7 +22,7 @@ public partial class ProgressWindow : Window
         Closing += (_, e) =>
         {
             if (!running) return;
-            if (MessageBox.Show(this, L.T("İşlem sürüyor. İptal edilsin mi?"), "GKR Studio", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            if (MessageBox.Show(this, L.T("İşlem sürüyor. İptal edilsin mi?"), "GKR Forge", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 cts.Cancel();
             else
                 e.Cancel = true;

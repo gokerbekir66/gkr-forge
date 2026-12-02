@@ -46,7 +46,7 @@ public static class ShareHelper
         catch (Exception ex)
         {
             host.Close();
-            MessageBox.Show(L.T("Paylaş açılamadı: ") + ex.Message, "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(L.T("Paylaş açılamadı: ") + ex.Message, "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Error);
             Launcher.ShutdownIfIdle();
             return;
         }
@@ -81,7 +81,7 @@ public sealed class FloatShelf : Window
 
     private FloatShelf()
     {
-        Title = L.T("GKR Studio — Raf");
+        Title = L.T("GKR Forge — Raf");
         Icon = new BitmapImage(new Uri("pack://application:,,,/Assets/app.ico"));
         Width = 280; Height = 360;
         Topmost = true;

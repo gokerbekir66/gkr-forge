@@ -301,6 +301,7 @@ public static class L
         ["✎ Serbest alan"] = ("✎ Freehand area", "✎ Vrij gebied", "✎ Zone libre"),
         ["▭ Dikdörtgen alan"] = ("▭ Rectangle area", "▭ Rechthoekig gebied", "▭ Zone rectangulaire"),
         ["▒ Sansürle"] = ("▒ Redact", "▒ Censureren", "▒ Masquer"),
+        ["bir GKR Studio uygulaması"] = ("a GKR Studio app", "een app van GKR Studio", "une application GKR Studio"),
         ["İşleniyor…"] = ("Working…", "Bezig…", "Traitement…"),
         ["Gizlenecek alanın çevresini fareyle çizin"] = ("Draw around the area to hide", "Teken met de muis rond het te verbergen gebied", "Dessinez autour de la zone à masquer"),
         ["Gizlenecek alanı fareyle sürükleyerek seçin"] = ("Drag to select the area to hide", "Sleep om het te verbergen gebied te selecteren", "Faites glisser pour sélectionner la zone à masquer"),
@@ -346,7 +347,7 @@ public static class L
         ["Nereye taşınsın?"] = ("Move to where?", "Waarheen verplaatsen?", "Déplacer où ?"),
         ["Metin ekle"] = ("Add text", "Tekst toevoegen", "Ajouter du texte"),
         ["Metin"] = ("Text", "Tekst", "Texte"),
-        ["GKR Studio — dosya seçin"] = ("GKR Studio — pick files", "GKR Studio — kies bestanden", "GKR Studio — choisir des fichiers"),
+        ["GKR Forge — dosya seçin"] = ("GKR Forge — pick files", "GKR Forge — kies bestanden", "GKR Forge — choisir des fichiers"),
         ["Yol panoya kopyalandı"] = ("Path copied to clipboard", "Pad naar klembord gekopieerd", "Chemin copié"),
         ["Bu işlem için {0} gerekli ama bulunamadı.\n\nAyarlar penceresini açıp \"Eksik araçları kur\" düğmesiyle kurmak ister misiniz?"] = ("This needs {0}, which was not found.\n\nOpen Settings to install it with \"Install missing tools\"?", "Hiervoor is {0} nodig, maar het is niet gevonden.\n\nInstellingen openen om het te installeren via \"Ontbrekende tools installeren\"?", "Cette action nécessite {0}, introuvable.\n\nOuvrir les paramètres pour l'installer via « Installer les outils manquants » ?"),
         ["İşlem sürüyor. İptal edilsin mi?"] = ("Still working. Cancel?", "Nog bezig. Annuleren?", "Traitement en cours. Annuler ?"),
@@ -395,14 +396,14 @@ public static class L
         ["Bitiş, başlangıçtan sonra olmalı."] = ("The end must be after the start.", "Het einde moet na het begin liggen.", "La fin doit être après le début."),
 
         // ---------- shortcuts window ----------
-        ["GKR Studio kısayolları"] = ("GKR Studio shortcuts", "GKR Studio-sneltoetsen", "Raccourcis GKR Studio"),
+        ["GKR Forge kısayolları"] = ("GKR Forge shortcuts", "GKR Forge-sneltoetsen", "Raccourcis GKR Forge"),
         ["Gezgin ve masaüstü"] = ("Explorer and desktop", "Verkenner en bureaublad", "Explorateur et bureau"),
         ["{0} + sağ tık"] = ("{0} + right-click", "{0} + rechtsklik", "{0} + clic droit"),
         ["kapalı"] = ("off", "uit", "désactivé"),
         ["Dönüştür tekerleği"] = ("Convert wheel", "Converteerwiel", "Roue Convertir"),
         ["Araçlar tekerleği"] = ("Tools wheel", "Gereedschapswiel", "Roue Outils"),
         ["İşlemler tekerleği"] = ("Actions wheel", "Actiewiel", "Roue Actions"),
-        ["Sağ tık → GKR Studio"] = ("Right-click → GKR Studio", "Rechtsklik → GKR Studio", "Clic droit → GKR Studio"),
+        ["Sağ tık → GKR Forge"] = ("Right-click → GKR Forge", "Rechtsklik → GKR Forge", "Clic droit → GKR Forge"),
         ["Hepsi bir arada tekerlek"] = ("All-in-one wheel", "Alles-in-één-wiel", "Roue tout-en-un"),
         ["Ctrl + Alt + L (kapalı)"] = ("Ctrl + Alt + L (off)", "Ctrl + Alt + L (uit)", "Ctrl + Alt + L (désactivé)"),
         ["Panodaki linki indir"] = ("Download clipboard link", "Link van klembord downloaden", "Télécharger le lien copié"),
@@ -426,10 +427,10 @@ public static class L
         ["Kısayollar"] = ("Shortcuts", "Sneltoetsen", "Raccourcis"),
         ["Dosya seç…"] = ("Pick files…", "Bestanden kiezen…", "Choisir des fichiers…"),
         ["Çıkış"] = ("Exit", "Afsluiten", "Quitter"),
-        ["GKR Studio — arka planda"] = ("GKR Studio — running in the background", "GKR Studio — actief op de achtergrond", "GKR Studio — en arrière-plan"),
-        ["GKR Studio arka planda"] = ("GKR Studio is running in the background", "GKR Studio draait op de achtergrond", "GKR Studio tourne en arrière-plan"),
+        ["GKR Forge — arka planda"] = ("GKR Forge — running in the background", "GKR Forge — actief op de achtergrond", "GKR Forge — en arrière-plan"),
+        ["GKR Forge arka planda"] = ("GKR Forge is running in the background", "GKR Forge draait op de achtergrond", "GKR Forge tourne en arrière-plan"),
         ["{0}+sağ tık: Dönüştür · {1}+sağ tık: Araçlar · {2}+sağ tık: İşlemler"] = ("{0}+right-click: Convert · {1}+right-click: Tools · {2}+right-click: Actions", "{0}+rechtsklik: Converteren · {1}+rechtsklik: Gereedschap · {2}+rechtsklik: Acties", "{0}+clic droit : Convertir · {1}+clic droit : Outils · {2}+clic droit : Actions"),
-        ["GKR Studio — Raf"] = ("GKR Studio — Shelf", "GKR Studio — Plank", "GKR Studio — Étagère"),
+        ["GKR Forge — Raf"] = ("GKR Forge — Shelf", "GKR Forge — Plank", "GKR Forge — Étagère"),
         ["Dosyaları buradan sürükleyip bırakın · Del: raftan kaldır"] = ("Drag files out from here · Del: remove from shelf", "Sleep bestanden hiervandaan · Del: van plank halen", "Faites glisser les fichiers d'ici · Suppr : retirer"),
         ["Rafı temizle"] = ("Clear shelf", "Plank leegmaken", "Vider l'étagère"),
         ["🖍 Kalem"] = ("🖍 Pen", "🖍 Pen", "🖍 Stylo"),
@@ -512,13 +513,13 @@ public static class L
         ["Dosyaları buraya sürükleyin ya da seçin."] = ("Drag files here or pick them.", "Sleep bestanden hierheen of kies ze.", "Glissez des fichiers ici ou choisissez-les."),
         ["◎  Dönüştürme tekerleğini aç"] = ("◎  Open conversion wheel", "◎  Converteerwiel openen", "◎  Ouvrir la roue de conversion"),
         ["Şu paketler winget ile resmi kaynaklarından kurulacak:\n\n  {0}\n\nDevam edilsin mi?"] = ("These packages will be installed with winget from their official sources:\n\n  {0}\n\nContinue?", "Deze pakketten worden met winget uit de officiële bronnen geïnstalleerd:\n\n  {0}\n\nDoorgaan?", "Ces paquets seront installés avec winget depuis leurs sources officielles :\n\n  {0}\n\nContinuer ?"),
-        ["GKR Studio: Panodaki linki indir"] = ("GKR Studio: Download clipboard link", "GKR Studio: Link van klembord downloaden", "GKR Studio : Télécharger le lien copié"),
+        ["GKR Forge: Panodaki linki indir"] = ("GKR Forge: Download clipboard link", "GKR Forge: Link van klembord downloaden", "GKR Forge : Télécharger le lien copié"),
         ["Dil değişikliği pencereler yeniden açılınca tamamen uygulanır."] = ("The language change fully applies when windows are reopened.", "De taalwijziging geldt volledig zodra vensters opnieuw worden geopend.", "Le changement de langue s'applique entièrement à la réouverture des fenêtres."),
 
-        ["GKR Studio'ya hoş geldiniz!\n\nŞunlar kurulsun mu?\n• Sağ tık menüsü\n• Windows açılınca arka planda başlatma\n• Şimdi arka planda başlatma (Shift/Ctrl/Alt + sağ tık tekerlekleri)\n\nHepsi Ayarlar'dan değiştirilebilir."] =
-            ("Welcome to GKR Studio!\n\nSet up the following?\n• Right-click menu\n• Start in the background with Windows\n• Start in the background now (Shift/Ctrl/Alt + right-click wheels)\n\nEverything can be changed in Settings.",
-             "Welkom bij GKR Studio!\n\nHet volgende instellen?\n• Rechtsklikmenu\n• Op de achtergrond starten met Windows\n• Nu op de achtergrond starten (Shift/Ctrl/Alt + rechtsklik-wielen)\n\nAlles is te wijzigen in Instellingen.",
-             "Bienvenue dans GKR Studio !\n\nInstaller ceci ?\n• Menu contextuel\n• Démarrage en arrière-plan avec Windows\n• Démarrer en arrière-plan maintenant (roues Maj/Ctrl/Alt + clic droit)\n\nTout est modifiable dans les paramètres."),
+        ["GKR Forge'a hoş geldiniz!\n\nŞunlar kurulsun mu?\n• Sağ tık menüsü\n• Windows açılınca arka planda başlatma\n• Şimdi arka planda başlatma (Shift/Ctrl/Alt + sağ tık tekerlekleri)\n\nHepsi Ayarlar'dan değiştirilebilir."] =
+            ("Welcome to GKR Forge!\n\nSet up the following?\n• Right-click menu\n• Start in the background with Windows\n• Start in the background now (Shift/Ctrl/Alt + right-click wheels)\n\nEverything can be changed in Settings.",
+             "Welkom bij GKR Forge!\n\nHet volgende instellen?\n• Rechtsklikmenu\n• Op de achtergrond starten met Windows\n• Nu op de achtergrond starten (Shift/Ctrl/Alt + rechtsklik-wielen)\n\nAlles is te wijzigen in Instellingen.",
+             "Bienvenue dans GKR Forge !\n\nInstaller ceci ?\n• Menu contextuel\n• Démarrage en arrière-plan avec Windows\n• Démarrer en arrière-plan maintenant (roues Maj/Ctrl/Alt + clic droit)\n\nTout est modifiable dans les paramètres."),
 
         // ---------- macOS ----------
         ["Tamam"] = ("OK", "OK", "OK"),
@@ -527,46 +528,46 @@ public static class L
         ["Finder'a ekle"] = ("Add to Finder", "Toevoegen aan Finder", "Ajouter au Finder"),
         ["Finder'dan kaldır"] = ("Remove from Finder", "Verwijderen uit Finder", "Retirer du Finder"),
         ["Hızlı İşlemler"] = ("Quick Actions", "Snelle taken", "Actions rapides"),
-        ["Finder'da dosyaya sağ tıklayın → Hızlı İşlemler → GKR Studio (Dönüştür / Araçlar / İşlemler). Görünmezse: Sistem Ayarları → Gizlilik ve Güvenlik → Uzantılar → Finder."] =
-            ("Right-click a file in Finder → Quick Actions → GKR Studio (Convert / Tools / Actions). If missing: System Settings → Privacy & Security → Extensions → Finder.",
-             "Klik met rechts op een bestand in Finder → Snelle taken → GKR Studio (Converteren / Gereedschap / Acties). Ontbreekt het: Systeeminstellingen → Privacy en beveiliging → Extensies → Finder.",
-             "Clic droit sur un fichier dans le Finder → Actions rapides → GKR Studio (Convertir / Outils / Actions). Absent : Réglages Système → Confidentialité et sécurité → Extensions → Finder."),
+        ["Finder'da dosyaya sağ tıklayın → Hızlı İşlemler → GKR Forge (Dönüştür / Araçlar / İşlemler). Görünmezse: Sistem Ayarları → Gizlilik ve Güvenlik → Uzantılar → Finder."] =
+            ("Right-click a file in Finder → Quick Actions → GKR Forge (Convert / Tools / Actions). If missing: System Settings → Privacy & Security → Extensions → Finder.",
+             "Klik met rechts op een bestand in Finder → Snelle taken → GKR Forge (Converteren / Gereedschap / Acties). Ontbreekt het: Systeeminstellingen → Privacy en beveiliging → Extensies → Finder.",
+             "Clic droit sur un fichier dans le Finder → Actions rapides → GKR Forge (Convertir / Outils / Actions). Absent : Réglages Système → Confidentialité et sécurité → Extensions → Finder."),
         ["Oturum açılınca arka planda başlat"] = ("Start in the background at login", "Op de achtergrond starten bij inloggen", "Démarrer en arrière-plan à l'ouverture de session"),
         ["Finder'da tuş + sağ tık tekerleklerini kullan"] = ("Use key + right-click wheels in Finder", "Toets + rechtsklik-wielen gebruiken in Finder", "Utiliser les roues touche + clic droit dans le Finder"),
         ["⌃⌥L: panodaki linkin indirme tekerleği"] = ("⌃⌥L: download wheel for the copied link", "⌃⌥L: downloadwiel voor de gekopieerde link", "⌃⌥L : roue de téléchargement du lien copié"),
         ["Erişilebilirlik ayarlarını aç"] = ("Open Accessibility settings", "Toegankelijkheidsinstellingen openen", "Ouvrir les réglages d'accessibilité"),
         ["● Erişilebilirlik izni var."] = ("● Accessibility permission granted.", "● Toegankelijkheidstoestemming verleend.", "● Autorisation d'accessibilité accordée."),
-        ["⚠ Tuş + sağ tık ve kısayollar için Erişilebilirlik izni gerekli: Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik → GKR Studio'yı açın."] =
-            ("⚠ Key + right-click and shortcuts need Accessibility permission: System Settings → Privacy & Security → Accessibility → enable GKR Studio.",
-             "⚠ Toets + rechtsklik en sneltoetsen vereisen toegankelijkheidstoestemming: Systeeminstellingen → Privacy en beveiliging → Toegankelijkheid → schakel GKR Studio in.",
-             "⚠ Touche + clic droit et raccourcis nécessitent l'accessibilité : Réglages Système → Confidentialité et sécurité → Accessibilité → activez GKR Studio."),
-        ["Tuş + sağ tık ve kısayollar için Erişilebilirlik izni gerekiyor. Açılan pencerede GKR Studio'yı etkinleştirin."] =
-            ("Key + right-click and shortcuts need Accessibility permission. Enable GKR Studio in the window that opens.",
-             "Toets + rechtsklik en sneltoetsen vereisen toegankelijkheidstoestemming. Schakel GKR Studio in het geopende venster in.",
-             "Touche + clic droit et raccourcis nécessitent l'accessibilité. Activez GKR Studio dans la fenêtre qui s'ouvre."),
-        ["Tuş + sağ tık ve kısayollar için Erişilebilirlik izni gerekiyor. Açılan pencerede GKR Studio'yı etkinleştirin, sonra GKR Studio'yı yeniden başlatın."] =
-            ("Key + right-click and shortcuts need Accessibility permission. Enable GKR Studio in the window that opens, then restart GKR Studio.",
-             "Toets + rechtsklik en sneltoetsen vereisen toegankelijkheidstoestemming. Schakel GKR Studio in en start GKR Studio daarna opnieuw.",
-             "Touche + clic droit et raccourcis nécessitent l'accessibilité. Activez GKR Studio puis redémarrez GKR Studio."),
+        ["⚠ Tuş + sağ tık ve kısayollar için Erişilebilirlik izni gerekli: Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik → GKR Forge'u açın."] =
+            ("⚠ Key + right-click and shortcuts need Accessibility permission: System Settings → Privacy & Security → Accessibility → enable GKR Forge.",
+             "⚠ Toets + rechtsklik en sneltoetsen vereisen toegankelijkheidstoestemming: Systeeminstellingen → Privacy en beveiliging → Toegankelijkheid → schakel GKR Forge in.",
+             "⚠ Touche + clic droit et raccourcis nécessitent l'accessibilité : Réglages Système → Confidentialité et sécurité → Accessibilité → activez GKR Forge."),
+        ["Tuş + sağ tık ve kısayollar için Erişilebilirlik izni gerekiyor. Açılan pencerede GKR Forge'u etkinleştirin."] =
+            ("Key + right-click and shortcuts need Accessibility permission. Enable GKR Forge in the window that opens.",
+             "Toets + rechtsklik en sneltoetsen vereisen toegankelijkheidstoestemming. Schakel GKR Forge in het geopende venster in.",
+             "Touche + clic droit et raccourcis nécessitent l'accessibilité. Activez GKR Forge dans la fenêtre qui s'ouvre."),
+        ["Tuş + sağ tık ve kısayollar için Erişilebilirlik izni gerekiyor. Açılan pencerede GKR Forge'u etkinleştirin, sonra GKR Forge'u yeniden başlatın."] =
+            ("Key + right-click and shortcuts need Accessibility permission. Enable GKR Forge in the window that opens, then restart GKR Forge.",
+             "Toets + rechtsklik en sneltoetsen vereisen toegankelijkheidstoestemming. Schakel GKR Forge in en start GKR Forge daarna opnieuw.",
+             "Touche + clic droit et raccourcis nécessitent l'accessibilité. Activez GKR Forge puis redémarrez GKR Forge."),
         ["● Arka planda çalışıyor (menü çubuğunda GKR simgesi)."] = ("● Running in the background (GKR icon in the menu bar).", "● Draait op de achtergrond (GKR-pictogram in de menubalk).", "● En arrière-plan (icône GKR dans la barre des menus)."),
         ["Homebrew ile kur"] = ("Install with Homebrew", "Installeren met Homebrew", "Installer avec Homebrew"),
         ["ffmpeg: medya dönüştürme · yt-dlp: link indirme · deno: YouTube · tesseract: OCR · LibreOffice: Office belgeleri. Homebrew yoksa önce brew.sh adresinden kurun."] =
             ("ffmpeg: media conversion · yt-dlp: link downloads · deno: YouTube · tesseract: OCR · LibreOffice: Office documents. Install Homebrew from brew.sh first if needed.",
              "ffmpeg: mediaconversie · yt-dlp: links downloaden · deno: YouTube · tesseract: OCR · LibreOffice: Office-documenten. Installeer zo nodig eerst Homebrew via brew.sh.",
              "ffmpeg : conversion média · yt-dlp : téléchargements · deno : YouTube · tesseract : OCR · LibreOffice : documents Office. Installez d'abord Homebrew depuis brew.sh si besoin."),
-        ["GKR Studio'ya hoş geldiniz!\n\nŞunlar kurulsun mu?\n• Finder Hızlı İşlemler menüsü\n• Oturum açılınca arka planda başlatma\n• Şimdi arka planda başlatma (menü çubuğu, Shift/Ctrl/Option + sağ tık)\n\nHepsi Ayarlar'dan değiştirilebilir."] =
-            ("Welcome to GKR Studio!\n\nSet up the following?\n• Finder Quick Actions menu\n• Start in the background at login\n• Start in the background now (menu bar, Shift/Ctrl/Option + right-click)\n\nEverything can be changed in Settings.",
-             "Welkom bij GKR Studio!\n\nHet volgende instellen?\n• Snelle taken in Finder\n• Op de achtergrond starten bij inloggen\n• Nu op de achtergrond starten (menubalk, Shift/Ctrl/Option + rechtsklik)\n\nAlles is te wijzigen in Instellingen.",
-             "Bienvenue dans GKR Studio !\n\nInstaller ceci ?\n• Actions rapides du Finder\n• Démarrage en arrière-plan à l'ouverture de session\n• Démarrer en arrière-plan maintenant (barre des menus, Maj/Ctrl/Option + clic droit)\n\nTout est modifiable dans les paramètres."),
+        ["GKR Forge'a hoş geldiniz!\n\nŞunlar kurulsun mu?\n• Finder Hızlı İşlemler menüsü\n• Oturum açılınca arka planda başlatma\n• Şimdi arka planda başlatma (menü çubuğu, Shift/Ctrl/Option + sağ tık)\n\nHepsi Ayarlar'dan değiştirilebilir."] =
+            ("Welcome to GKR Forge!\n\nSet up the following?\n• Finder Quick Actions menu\n• Start in the background at login\n• Start in the background now (menu bar, Shift/Ctrl/Option + right-click)\n\nEverything can be changed in Settings.",
+             "Welkom bij GKR Forge!\n\nHet volgende instellen?\n• Snelle taken in Finder\n• Op de achtergrond starten bij inloggen\n• Nu op de achtergrond starten (menubalk, Shift/Ctrl/Option + rechtsklik)\n\nAlles is te wijzigen in Instellingen.",
+             "Bienvenue dans GKR Forge !\n\nInstaller ceci ?\n• Actions rapides du Finder\n• Démarrage en arrière-plan à l'ouverture de session\n• Démarrer en arrière-plan maintenant (barre des menus, Maj/Ctrl/Option + clic droit)\n\nTout est modifiable dans les paramètres."),
 
-        ["Kısayollar için Erişilebilirlik iznini açın: Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik → GKR Studio."] =
-            ("Turn on Accessibility for the shortcuts: System Settings → Privacy & Security → Accessibility → GKR Studio.",
-             "Schakel Toegankelijkheid in voor de sneltoetsen: Systeeminstellingen → Privacy en beveiliging → Toegankelijkheid → GKR Studio.",
-             "Activez l'accessibilité pour les raccourcis : Réglages Système → Confidentialité et sécurité → Accessibilité → GKR Studio."),
-        ["Finder'daki seçimi okumak için izin gerekiyor: Sistem Ayarları → Gizlilik ve Güvenlik → Otomasyon → GKR Studio → Finder."] =
-            ("GKR Studio needs permission to read the Finder selection: System Settings → Privacy & Security → Automation → GKR Studio → Finder.",
-             "GKR Studio heeft toestemming nodig om de Finder-selectie te lezen: Systeeminstellingen → Privacy en beveiliging → Automatisering → GKR Studio → Finder.",
-             "GKR Studio a besoin d'une autorisation pour lire la sélection du Finder : Réglages Système → Confidentialité et sécurité → Automatisation → GKR Studio → Finder."),
+        ["Kısayollar için Erişilebilirlik iznini açın: Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik → GKR Forge."] =
+            ("Turn on Accessibility for the shortcuts: System Settings → Privacy & Security → Accessibility → GKR Forge.",
+             "Schakel Toegankelijkheid in voor de sneltoetsen: Systeeminstellingen → Privacy en beveiliging → Toegankelijkheid → GKR Forge.",
+             "Activez l'accessibilité pour les raccourcis : Réglages Système → Confidentialité et sécurité → Accessibilité → GKR Forge."),
+        ["Finder'daki seçimi okumak için izin gerekiyor: Sistem Ayarları → Gizlilik ve Güvenlik → Otomasyon → GKR Forge → Finder."] =
+            ("GKR Forge needs permission to read the Finder selection: System Settings → Privacy & Security → Automation → GKR Forge → Finder.",
+             "GKR Forge heeft toestemming nodig om de Finder-selectie te lezen: Systeeminstellingen → Privacy en beveiliging → Automatisering → GKR Forge → Finder.",
+             "GKR Forge a besoin d'une autorisation pour lire la sélection du Finder : Réglages Système → Confidentialité et sécurité → Automatisation → GKR Forge → Finder."),
         ["{0} + sağ tık bir tekerleğe atanmamış (Ayarlar → Kısayollar)."] =
             ("{0} + right-click is not assigned to a wheel (Settings → Shortcuts).",
              "{0} + rechtsklik is niet aan een wiel toegewezen (Instellingen → Sneltoetsen).",
@@ -613,7 +614,7 @@ public static class L
         ["Güncellemeler dijital imza ve SHA-256 ile doğrulanır; doğrulanamayan paket kurulmaz."] = ("Updates are verified with a digital signature and SHA-256; unverified packages are never installed.", "Updates worden gecontroleerd met een digitale handtekening en SHA-256; niet-geverifieerde pakketten worden nooit geïnstalleerd.", "Les mises à jour sont vérifiées par signature numérique et SHA-256 ; un paquet non vérifié n'est jamais installé."),
         ["Güncelleme adresi ayarlanmamış."] = ("No update address is set.", "Er is geen updateadres ingesteld.", "Aucune adresse de mise à jour définie."),
         ["Güncelleme denetlenemedi: "] = ("Could not check for updates: ", "Kon niet op updates controleren: ", "Impossible de rechercher les mises à jour : "),
-        ["GKR Studio güncel (sürüm {0})."] = ("GKR Studio is up to date (version {0}).", "GKR Studio is up-to-date (versie {0}).", "GKR Studio est à jour (version {0})."),
+        ["GKR Forge güncel (sürüm {0})."] = ("GKR Forge is up to date (version {0}).", "GKR Forge is up-to-date (versie {0}).", "GKR Forge est à jour (version {0})."),
         ["Yeni sürüm hazır: {0} (şu an {1})."] = ("A new version is available: {0} (current {1}).", "Er is een nieuwe versie: {0} (huidig {1}).", "Nouvelle version disponible : {0} (actuelle {1})."),
         ["Şimdi indirip kurulsun mu? Uygulama yeniden başlayacak."] = ("Download and install now? The app will restart.", "Nu downloaden en installeren? De app start opnieuw.", "Télécharger et installer maintenant ? L'application va redémarrer."),
         ["Güncelleme indiriliyor ({0})…"] = ("Downloading update ({0})…", "Update downloaden ({0})…", "Téléchargement de la mise à jour ({0})…"),

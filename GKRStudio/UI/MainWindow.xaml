@@ -1,8 +1,9 @@
 <Window x:Class="GKRStudio.UI.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:GKRStudio.UI"
         Style="{StaticResource AppWindow}" Icon="/Assets/app.ico"
-        Title="GKR Studio" Width="720" Height="760" MinWidth="560" MinHeight="520"
+        Title="GKR Forge" Width="720" Height="760" MinWidth="560" MinHeight="520"
         WindowStartupLocation="CenterScreen">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="24">
@@ -10,7 +11,10 @@
                 <Image Source="/Assets/logo.png" Width="56" Height="56" DockPanel.Dock="Left" Margin="0,0,14,0"
                        RenderOptions.BitmapScalingMode="HighQuality"/>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="GKR Studio" FontSize="24" FontWeight="Bold"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="GKR Forge" FontFamily="{x:Static ui:Theme.TitleFont}" FontSize="48" FontWeight="Bold" Margin="0,-10,0,0"/>
+                        <TextBlock Text="bir GKR Studio uygulaması" Foreground="{DynamicResource Muted}" FontSize="12" VerticalAlignment="Bottom" Margin="10,0,0,10"/>
+                    </StackPanel>
                     <TextBlock Style="{StaticResource MutedText}"
                                Text="Görsel ve medya dönüştürme, panodaki linkten video/ses/resim indirme — Gezgin sağ tık menüsünden."/>
                 </StackPanel>

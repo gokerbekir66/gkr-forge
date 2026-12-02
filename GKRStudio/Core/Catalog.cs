@@ -72,7 +72,7 @@ public static class Catalog
         Mode.Convert => L.T("Dönüştür"),
         Mode.Tools => L.T("Araçlar"),
         Mode.Actions => L.T("İşlemler"),
-        _ => "GKR Studio",
+        _ => "GKR Forge",
     };
 
     /// <summary>Shift: format conversions. <paramref name="sourceExt"/> (when all inputs share it) is left out.</summary>

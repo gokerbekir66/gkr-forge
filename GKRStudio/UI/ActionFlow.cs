@@ -64,7 +64,7 @@ public static class ActionFlow
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ex.Message, "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Error);
             Launcher.ShutdownIfIdle();
         }
     }
@@ -167,7 +167,7 @@ public static class ActionFlow
                 if (answer == null) return null;
                 string from = TranslateTools.CodeOf(answer["from"]), to = TranslateTools.CodeOf(answer["to"]);
                 string? notice = TranslateTools.DownloadNotice(from, to); // throws for impossible pairs → shown as an error
-                if (notice != null && MessageBox.Show(notice, "GKR Studio", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return null;
+                if (notice != null && MessageBox.Show(notice, "GKR Forge", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return null;
                 return new() { ["from"] = from, ["to"] = to };
             }
             case "pdf:ocr" or "pdf:ocrclean" when inputs.Count == 1:
@@ -229,7 +229,7 @@ public static class ActionFlow
         {
             Multiselect = true,
             InitialDirectory = directory,
-            Title = L.T("GKR Studio — dosya seçin"),
+            Title = L.T("GKR Forge — dosya seçin"),
             Filter = "Desteklenen dosyalar|" + string.Join(";", Catalog.AllExtensions.Select(x => "*" + x)) + "|Tüm dosyalar|*.*",
         };
         if (dialog.ShowDialog() == true && dialog.FileNames.Length > 0) MenuHost.ShowForFiles(dialog.FileNames);

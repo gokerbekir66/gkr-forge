@@ -8,8 +8,10 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>GKRStudio</AssemblyName>
     <RootNamespace>GKRStudio.Mac</RootNamespace>
-    <Version>1.3.11</Version>
-    <Product>GKR Studio</Product>
+    <Version>1.3.12</Version>
+    <Product>GKR Forge</Product>
+    <AssemblyTitle>GKR Forge</AssemblyTitle>
+    <Company>GKR Studio</Company>
     <ApplicationIcon>..\GKRStudio\Assets\app.ico</ApplicationIcon>
     <RuntimeIdentifiers>osx-arm64;osx-x64;win-x64</RuntimeIdentifiers>
     <!-- Never embed local folder paths in the binaries. -->
@@ -68,6 +70,10 @@
   <ItemGroup>
     <AvaloniaResource Include="..\GKRStudio\Assets\logo.png" Link="Assets\logo.png" />
     <AvaloniaResource Include="..\GKRStudio\Assets\app.ico" Link="Assets\app.ico" />
+    <AvaloniaResource Include="..\GKRStudio\Assets\tray.png" Link="Assets\tray.png" />
+    <AvaloniaResource Include="..\GKRStudio\Assets\Fonts\Tangerine-Regular.ttf" Link="Assets\Fonts\Tangerine-Regular.ttf" />
+    <AvaloniaResource Include="..\GKRStudio\Assets\Fonts\Tangerine-Bold.ttf" Link="Assets\Fonts\Tangerine-Bold.ttf" />
+    <None Include="..\GKRStudio\Assets\Fonts\Tangerine-OFL.txt" Link="Tangerine-OFL.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

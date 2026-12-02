@@ -27,7 +27,7 @@ public static partial class QrTools
         foreach (var f in found) log("QR: " + f);
         if (found.Count == 0) log(L.T("QR kod bulunamadı."));
         string report = OutputPaths.Beside(input, "txt", "(QR)");
-        var sb = new StringBuilder($"GKR Studio QR — {Path.GetFileName(input)} — {DateTime.Now:g}\r\n\r\n");
+        var sb = new StringBuilder($"GKR Forge QR — {Path.GetFileName(input)} — {DateTime.Now:g}\r\n\r\n");
         sb.AppendLine(found.Count == 0 ? L.T("QR kod bulunamadı.") : string.Join("\r\n", found));
         await File.WriteAllTextAsync(report, sb.ToString(), new UTF8Encoding(false), ct);
         return report;

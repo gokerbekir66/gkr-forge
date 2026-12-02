@@ -1,8 +1,8 @@
 #!/bin/bash
-# GKR Studio — finish an install or update on macOS. Shipped inside the bundle as Contents/Resources/finish-install.sh
-# and run by install-mac.sh, "Install GKR Studio.command" and the in-app updater.
+# GKR Forge — finish an install or update on macOS. Shipped inside the bundle as Contents/Resources/finish-install.sh
+# and run by install-mac.sh, "Install GKR Forge.command" and the in-app updater.
 #
-#   finish-install.sh <"path/GKR Studio.app"> [--open | --tray | --none | --sign-only]
+#   finish-install.sh <"path/GKR Forge.app"> [--open | --tray | --none | --sign-only]
 #
 # Installers call it twice: first with --sign-only on the unpacked bundle in a temp/staging folder (macOS "App
 # Management" may forbid changing a bundle that is already in /Applications), then on the moved bundle, where a valid
@@ -95,7 +95,7 @@ if [ "$MODE" = "--sign-only" ]; then echo "finish-install sign-only done"; exit 
 touch "$APP" 2>/dev/null
 
 # ---------- former name (up to 1.1.6): remove the old app and its login agent ----------
-# (its Quick Actions stay until GKR Studio's first start, which replaces them with its own)
+# (its Quick Actions stay until GKR Forge's first start, which replaces them with its own)
 OLD="Lion""Media"; OLDL="lion""media"
 pkill -x "$OLD" 2>/dev/null
 launchctl bootout "gui/$(id -u)/com.$OLDL.agent" 2>/dev/null

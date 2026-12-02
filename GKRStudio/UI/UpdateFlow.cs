@@ -19,25 +19,25 @@ public static class UpdateFlow
             string feed = Updater.FeedFrom(prefs);
             if (string.IsNullOrWhiteSpace(feed))
             {
-                if (!silent) MessageBox.Show(L.T("Güncelleme adresi ayarlanmamış."), "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Information);
+                if (!silent) MessageBox.Show(L.T("Güncelleme adresi ayarlanmamış."), "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             UpdateInfo? info;
             try { info = await Updater.CheckAsync(feed); }
             catch (Exception ex)
             {
-                if (!silent) MessageBox.Show(L.T("Güncelleme denetlenemedi: ") + ex.Message, "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Warning);
+                if (!silent) MessageBox.Show(L.T("Güncelleme denetlenemedi: ") + ex.Message, "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             if (info == null)
             {
-                if (!silent) MessageBox.Show(L.F("GKR Studio güncel (sürüm {0}).", Updater.Current), "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Information);
+                if (!silent) MessageBox.Show(L.F("GKR Forge güncel (sürüm {0}).", Updater.Current), "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
             string text = L.F("Yeni sürüm hazır: {0} (şu an {1}).", info.Version, Updater.Current)
                           + (info.Notes.Length > 0 ? "\n\n" + info.Notes : "") + "\n\n" + L.T("Şimdi indirip kurulsun mu? Uygulama yeniden başlayacak.");
-            if (MessageBox.Show(text, "GKR Studio", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (MessageBox.Show(text, "GKR Forge", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
             var progress = new UpdateProgressWindow(info.Version.ToString());
             progress.Show();
@@ -52,7 +52,7 @@ public static class UpdateFlow
             catch (Exception ex)
             {
                 progress.Close();
-                MessageBox.Show(L.T("Güncelleme kurulamadı: ") + ex.Message, "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(L.T("Güncelleme kurulamadı: ") + ex.Message, "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         finally { busy = false; }
@@ -67,7 +67,7 @@ public sealed class UpdateProgressWindow : Window
     public UpdateProgressWindow(string version)
     {
         Style = (Style)Application.Current.FindResource("AppWindow");
-        Title = "GKR Studio";
+        Title = "GKR Forge";
         Width = 360;
         SizeToContent = SizeToContent.Height;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;

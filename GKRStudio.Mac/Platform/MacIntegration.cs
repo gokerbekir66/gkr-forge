@@ -18,14 +18,22 @@ public static class ShellIntegration
 
     private static (string File, string Title, string Args)[] Entries =>
     [
-        ("GKRStudio.workflow", "GKR Studio", "--menu"),
-        ("GKR Studio - Convert.workflow", "GKR Studio — " + L.T("Dönüştür"), "--mode convert --menu"),
-        ("GKR Studio - Tools.workflow", "GKR Studio — " + L.T("Araçlar"), "--mode tools --menu"),
-        ("GKR Studio - Actions.workflow", "GKR Studio — " + L.T("İşlemler"), "--mode actions --menu"),
+        ("GKRForge.workflow", "GKR Forge", "--menu"),
+        ("GKR Forge - Convert.workflow", "GKR Forge — " + L.T("Dönüştür"), "--mode convert --menu"),
+        ("GKR Forge - Tools.workflow", "GKR Forge — " + L.T("Araçlar"), "--mode tools --menu"),
+        ("GKR Forge - Actions.workflow", "GKR Forge — " + L.T("İşlemler"), "--mode actions --menu"),
     ];
+
+    /// <summary>Quick Action folders of the app's former name (up to 1.3.11), removed when registering.</summary>
+    private static readonly string[] OldFiles = ["GKR" + "Studio.workflow", "GKR Studio - Convert.workflow", "GKR Studio - Tools.workflow", "GKR Studio - Actions.workflow"];
 
     public static void Register()
     {
+        foreach (var old in OldFiles)
+        {
+            string path = Path.Combine(ServicesDir, old);
+            if (Directory.Exists(path)) Directory.Delete(path, true);
+        }
         foreach (var (file, title, args) in Entries)
         {
             string contents = Path.Combine(ServicesDir, file, "Contents");
@@ -50,7 +58,9 @@ public static class ShellIntegration
     {
         string doc = Path.Combine(ServicesDir, Entries[0].File, "Contents", "document.wflow");
         if (!File.Exists(doc)) return RegistrationState.NotRegistered;
-        return File.ReadAllText(doc).Contains(SecurityElement.Escape(Exe)) ? RegistrationState.Registered : RegistrationState.Stale;
+        string plist = Path.Combine(ServicesDir, Entries[0].File, "Contents", "Info.plist");
+        bool currentName = File.Exists(plist) && File.ReadAllText(plist).Contains(SecurityElement.Escape(Entries[0].Title));
+        return File.ReadAllText(doc).Contains(SecurityElement.Escape(Exe)) && currentName ? RegistrationState.Registered : RegistrationState.Stale;
     }
 
     private static void Refresh()
@@ -351,8 +361,8 @@ public static class MacInput
     [DllImport(CF)] private static extern IntPtr CFDictionaryCreate(IntPtr alloc, IntPtr[] keys, IntPtr[] values, long count, IntPtr keyCallBacks, IntPtr valueCallBacks);
 
     /// <summary>
-    /// Asks macOS to show its own "GKR Studio would like to control this computer" prompt, which also adds
-    /// GKR Studio to System Settings → Privacy &amp; Security → Accessibility (so the user only flips the switch).
+    /// Asks macOS to show its own "GKR Forge would like to control this computer" prompt, which also adds
+    /// GKR Forge to System Settings → Privacy &amp; Security → Accessibility (so the user only flips the switch).
     /// </summary>
     public static bool RequestAccessibility()
     {
@@ -389,7 +399,7 @@ public static class MacInput
             CFRunLoopAddSource(CFRunLoopGetCurrent(), source, commonModes);
             CGEventTapEnable(tap, true);
             CFRunLoopRun();
-        }) { IsBackground = true, Name = "GKR Studio event tap" };
+        }) { IsBackground = true, Name = "GKR Forge event tap" };
         thread.Start();
         ready.Wait(3000);
         return ok;

@@ -99,7 +99,7 @@ public static class Resident
         Item("Ayarlar", App.ShowSettings);
         menu.Items.Add(new NativeMenuItemSeparator());
         Item("Çıkış", () => { AppHost.Resident = false; AppHost.Exit(); });
-        tray = new TrayIcon { Icon = Assets.TrayIcon(), ToolTipText = L.T("GKR Studio — arka planda"), Menu = menu, IsVisible = true };
+        tray = new TrayIcon { Icon = Assets.TrayIcon(), ToolTipText = L.T("GKR Forge — arka planda"), Menu = menu, IsVisible = true };
         TrayIcon.SetIcons(Application.Current!, [tray]);
     }
 
@@ -127,7 +127,7 @@ public static class Resident
 
     /// <summary>
     /// Starts the event tap. Without Accessibility permission macOS refuses it: then ask (system prompt, which also
-    /// lists GKR Studio in Settings) and poll every 2 s, starting the tap the moment permission is granted — no restart.
+    /// lists GKR Forge in Settings) and poll every 2 s, starting the tap the moment permission is granted — no restart.
     /// </summary>
     private static void StartInput()
     {
@@ -138,7 +138,7 @@ public static class Resident
         if (started) return;
 
         MacInput.RequestAccessibility();
-        Ui(() => Toast.Show(L.T("Kısayollar için Erişilebilirlik iznini açın: Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik → GKR Studio.")));
+        Ui(() => Toast.Show(L.T("Kısayollar için Erişilebilirlik iznini açın: Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik → GKR Forge.")));
         axTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
         int ticks = 0;
         axTimer.Tick += (_, _) =>
@@ -353,7 +353,7 @@ public static class Resident
         catch (FinderSelection.NotAuthorizedException)
         {
             Program.Log("finder selection: Automation permission for Finder missing (-1743)");
-            Ui(() => Toast.Show(L.T("Finder'daki seçimi okumak için izin gerekiyor: Sistem Ayarları → Gizlilik ve Güvenlik → Otomasyon → GKR Studio → Finder.")));
+            Ui(() => Toast.Show(L.T("Finder'daki seçimi okumak için izin gerekiyor: Sistem Ayarları → Gizlilik ve Güvenlik → Otomasyon → GKR Forge → Finder.")));
             MacInput.OpenSettingsPane("Privacy_Automation");
         }
         catch (Exception ex) { Program.Log("wheel failed: " + ex); Ui(async () => await Ask.Info(ex.Message)); }

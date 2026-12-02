@@ -1,5 +1,5 @@
 ﻿<#
-  GKR Studio release: builds Windows + macOS (arm64, x64) packages and a signed update feed.
+  GKR Forge release: builds Windows + macOS (arm64, x64) packages and a signed update feed.
 
     powershell -ExecutionPolicy Bypass -File tools\release.ps1 -Version 1.2.0 -Notes "Yenilikler..."
 
@@ -32,7 +32,7 @@ if ($Version) {
     $Version = ([xml](Get-Content $winProj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
 }
 if (-not (Test-Path $Key)) { throw "Signing key not found: $Key" }
-Write-Host "== GKR Studio $Version ==" -ForegroundColor Cyan
+Write-Host "== GKR Forge $Version ==" -ForegroundColor Cyan
 
 $out = Join-Path $root 'dist\release'
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
@@ -50,15 +50,15 @@ if (-not $SkipWindows) {
     if (Test-Path $toolsDir) { Copy-Item $toolsDir (Join-Path $win 'tools') -Recurse } else { Write-Warning "no tools folder at $toolsDir" }
     Get-ChildItem $win -Filter *.pdb | Remove-Item -Force
     @"
-GKR Studio $Version for Windows 10/11 (64-bit)
+GKR Forge $Version for Windows 10/11 (64-bit)
 =============================================
 
 INSTALL
-1. Extract the ZIP to a permanent folder (for example Documents\GKR Studio).
-   Moving it later is fine: GKR Studio updates its own paths.
+1. Extract the ZIP to a permanent folder (for example Documents\GKR Forge).
+   Moving it later is fine: GKR Forge updates its own paths.
 2. Run GKRStudio.exe. If Windows shows "Windows protected your PC",
    click "More info" and then "Run anyway".
-3. On first start, answer "Yes". This adds the right-click menu, starts GKR Studio
+3. On first start, answer "Yes". This adds the right-click menu, starts GKR Forge
    with Windows and runs it in the background (GKR icon in the system tray).
 4. ffmpeg, yt-dlp and deno are already included in the "tools" folder.
    Keep that folder next to GKRStudio.exe.
@@ -68,14 +68,14 @@ USE
 - Ctrl + right-click: Tools wheel
 - Alt + right-click: Actions wheel
 - Keep the key held while the wheel is open and left-click a slice to choose it.
-- Plain right-click > GKR Studio opens the all-in-one wheel
+- Plain right-click > GKR Forge opens the all-in-one wheel
   (on Windows 11 it is under "Show more options").
 - Ctrl + Alt + L: download the link on the clipboard (video / MP3).
 - Tap Ctrl, Alt or Shift three times quickly: shortcut list.
-- Language, theme and colours: GKR Studio Settings.
+- Language, theme and colours: GKR Forge Settings.
 
 UPDATES
-GKR Studio checks for updates automatically and installs them after asking you.
+GKR Forge checks for updates automatically and installs them after asking you.
 If YouTube downloads stop working before an update arrives, run "yt-dlp.exe -U"
 inside the tools folder.
 
@@ -164,7 +164,7 @@ if (-not $SkipMac) {
         if ($LASTEXITCODE -ne 0) { throw "macOS publish failed ($rid)" }
         $stage = Join-Path $env:TEMP "gkrstudio-build\macapp\$rid"
         if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-        $app = Join-Path $stage 'GKR Studio.app\Contents'
+        $app = Join-Path $stage 'GKR Forge.app\Contents'
         New-Item -ItemType Directory -Force "$app\MacOS", "$app\Resources" | Out-Null
         Copy-Item "$pub\*" "$app\MacOS" -Recurse
         Get-ChildItem "$app\MacOS" -Filter *.pdb | Remove-Item -Force
@@ -185,8 +185,8 @@ if (-not $SkipMac) {
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleName</key><string>GKR Studio</string>
-  <key>CFBundleDisplayName</key><string>GKR Studio</string>
+  <key>CFBundleName</key><string>GKR Forge</string>
+  <key>CFBundleDisplayName</key><string>GKR Forge</string>
   <key>CFBundleIdentifier</key><string>com.gkrstudio.app</string>
   <key>CFBundleExecutable</key><string>GKRStudio</string>
   <key>CFBundleIconFile</key><string>GKRStudio</string>
@@ -196,39 +196,39 @@ if (-not $SkipMac) {
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSPrincipalClass</key><string>NSApplication</string>
-  <key>NSAppleEventsUsageDescription</key><string>GKR Studio reads the files selected in Finder to show the right actions.</string>
+  <key>NSAppleEventsUsageDescription</key><string>GKR Forge reads the files selected in Finder to show the right actions.</string>
 </dict></plist>
 "@ | ForEach-Object { [IO.File]::WriteAllText("$app\Info.plist", $_, $utf8) }   # no BOM: macOS rejects a plist that starts with one
         # first-run helper: remove quarantine, ad-hoc sign, move to /Applications, open
         @'
 #!/bin/bash
-# Installs GKR Studio into /Applications and signs it ad-hoc so macOS (Apple Silicon) will run it.
+# Installs GKR Forge into /Applications and signs it ad-hoc so macOS (Apple Silicon) will run it.
 cd "$(dirname "$0")"
-echo "Installing GKR Studio..."
-APP="/Applications/GKR Studio.app"
+echo "Installing GKR Forge..."
+APP="/Applications/GKR Forge.app"
 mkdir -p "$HOME/Library/Logs"
 # sign here first: macOS may forbid changing a bundle that is already in /Applications
-xattr -cr "GKR Studio.app" 2>/dev/null
-/bin/bash "GKR Studio.app/Contents/Resources/finish-install.sh" "$PWD/GKR Studio.app" --sign-only 2>&1 | tee -a "$HOME/Library/Logs/GKRStudio-update.log"
+xattr -cr "GKR Forge.app" 2>/dev/null
+/bin/bash "GKR Forge.app/Contents/Resources/finish-install.sh" "$PWD/GKR Forge.app" --sign-only 2>&1 | tee -a "$HOME/Library/Logs/GKRStudio-update.log"
 pkill -x GKRStudio 2>/dev/null
-rm -rf "$APP"
-cp -R "GKR Studio.app" /Applications/ || { echo "Could not copy to /Applications"; read -n1 -p "Press a key..."; exit 1; }
+rm -rf "$APP" "/Applications/GKR Studio.app"
+cp -R "GKR Forge.app" /Applications/ || { echo "Could not copy to /Applications"; read -n1 -p "Press a key..."; exit 1; }
 /bin/bash "$APP/Contents/Resources/finish-install.sh" "$APP" --open 2>&1 | tee -a "$HOME/Library/Logs/GKRStudio-update.log"
 echo "Done."
-'@.Replace("`r`n", "`n") | Set-Content (Join-Path $stage 'Install GKR Studio.command') -NoNewline -Encoding ascii
+'@.Replace("`r`n", "`n") | Set-Content (Join-Path $stage 'Install GKR Forge.command') -NoNewline -Encoding ascii
         @"
-GKR Studio $Version for macOS ($arch)
+GKR Forge $Version for macOS ($arch)
 ====================================
 
 INSTALL
-1. Right-click "Install GKR Studio.command" and choose Open, then Open again.
-   It copies GKR Studio to your Applications folder and signs it so macOS will run it.
-   (Alternative, in Terminal:  xattr -cr "GKR Studio.app" && codesign --force --deep -s - "GKR Studio.app")
+1. Right-click "Install GKR Forge.command" and choose Open, then Open again.
+   It copies GKR Forge to your Applications folder and signs it so macOS will run it.
+   (Alternative, in Terminal:  xattr -cr "GKR Forge.app" && codesign --force --deep -s - "GKR Forge.app")
 2. On first start, answer "Yes". This sets up the Finder Quick Actions menu,
-   starts GKR Studio at login and puts it in the menu bar.
-3. Open System Settings > Privacy & Security > Accessibility and turn on GKR Studio.
+   starts GKR Forge at login and puts it in the menu bar.
+3. Open System Settings > Privacy & Security > Accessibility and turn on GKR Forge.
    This is needed for the Shift / Control / Option + right-click wheels and the shortcuts.
-4. ffmpeg, yt-dlp and deno are included. Only OCR needs Tesseract: GKR Studio Settings >
+4. ffmpeg, yt-dlp and deno are included. Only OCR needs Tesseract: GKR Forge Settings >
    "Install with Homebrew" (install Homebrew first from https://brew.sh)
 
 USE
@@ -236,17 +236,17 @@ USE
 - Control + right-click: Tools wheel
 - Option + right-click: Actions wheel
 - Keep the key held while the wheel is open and left-click a slice to choose it.
-- Finder > right-click > Quick Actions > GKR Studio also opens the wheels.
+- Finder > right-click > Quick Actions > GKR Forge also opens the wheels.
 - Control + Option + L: download the link on the clipboard (video / MP3).
 - Tap Control, Option or Shift three times quickly: shortcut list.
-- Language, theme and colours: GKR Studio Settings.
+- Language, theme and colours: GKR Forge Settings.
 
 UPDATES
-GKR Studio checks for updates automatically and installs them after asking you.
+GKR Forge checks for updates automatically and installs them after asking you.
 
 UNINSTALL
 In Settings click "Remove from Finder", untick "Start in the background at login",
-choose Exit from the menu bar icon, then delete GKR Studio from Applications.
+choose Exit from the menu bar icon, then delete GKR Forge from Applications.
 "@ | ForEach-Object { [IO.File]::WriteAllText((Join-Path $stage 'README.txt'), $_, $utf8) }
         $zip = Join-Path $out "GKRStudio-macos-$arch.zip"
         & $dotnet run --project tools\ReleaseTool -c Release -- zip-mac $stage $zip
@@ -259,26 +259,26 @@ choose Exit from the menu bar icon, then delete GKR Studio from Applications.
 # ---------------- one-line macOS installer (curl downloads are not quarantined) ----------------
 @'
 #!/bin/bash
-# GKR Studio one-line installer for macOS:
-#   curl -fsSL https://github.com/gokerbekir66/gkrstudio-releases/releases/latest/download/install-mac.sh | bash
+# GKR Forge one-line installer for macOS:
+#   curl -fsSL https://github.com/gokerbekir66/gkr-forge/releases/latest/download/install-mac.sh | bash
 set -e
 if [ "$(uname -m)" = "arm64" ]; then PKG=GKRStudio-macos-arm64.zip; else PKG=GKRStudio-macos-x64.zip; fi
-URL="https://github.com/gokerbekir66/gkrstudio-releases/releases/latest/download/$PKG"
+URL="https://github.com/gokerbekir66/gkr-forge/releases/latest/download/$PKG"
 TMP="$(mktemp -d)"
 echo "Downloading $PKG ..."
 curl -fL --progress-bar "$URL" -o "$TMP/GKRStudio.zip"
 ditto -x -k "$TMP/GKRStudio.zip" "$TMP/x"
 mkdir -p "$HOME/Library/Logs"
 # sign before moving: macOS "App Management" may forbid changing a bundle that is already in /Applications
-/bin/bash "$TMP/x/GKR Studio.app/Contents/Resources/finish-install.sh" "$TMP/x/GKR Studio.app" --sign-only 2>&1 | tee -a "$HOME/Library/Logs/GKRStudio-update.log"
-APP="/Applications/GKR Studio.app"
+/bin/bash "$TMP/x/GKR Forge.app/Contents/Resources/finish-install.sh" "$TMP/x/GKR Forge.app" --sign-only 2>&1 | tee -a "$HOME/Library/Logs/GKRStudio-update.log"
+APP="/Applications/GKR Forge.app"
 pkill -x GKRStudio 2>/dev/null || true
-rm -rf "$APP"
-mv "$TMP/x/GKR Studio.app" /Applications/
+rm -rf "$APP" "/Applications/GKR Studio.app"
+mv "$TMP/x/GKR Forge.app" /Applications/
 rm -rf "$TMP"
 mkdir -p "$HOME/Library/Logs"
 /bin/bash "$APP/Contents/Resources/finish-install.sh" "$APP" --open 2>&1 | tee -a "$HOME/Library/Logs/GKRStudio-update.log"
-echo "GKR Studio is installed in Applications."
+echo "GKR Forge is installed in Applications."
 '@.Replace("`r`n", "`n") | ForEach-Object { [IO.File]::WriteAllText((Join-Path $out 'install-mac.sh'), $_, $utf8) }
 
 # ---------------- one-line Windows installer (irm ... | iex) ----------------

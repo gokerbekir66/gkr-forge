@@ -8,6 +8,12 @@ namespace GKRStudio.UI;
 /// <summary>Colours for the app windows and the wheel, from the user's settings (theme + accent).</summary>
 public static class Theme
 {
+    /// <summary>
+    /// Script font (Tangerine, SIL OFL) for the app name and headings only; body text stays Segoe UI for readability.
+    /// Tangerine has no ş/ğ/İ: those fall back to Segoe Script so Turkish headings stay handwritten.
+    /// </summary>
+    public static readonly FontFamily TitleFont = new(new Uri("pack://application:,,,/GKRStudio;component/"), "./Assets/Fonts/#Tangerine, Segoe Script");
+
     public static readonly (string Name, string Hex)[] Accents =
     [
         ("Mavi", "#3A5FD9"), ("Aslan turuncusu", "#E8741E"), ("Mor", "#7B4DDB"), ("Yeşil", "#2E9E6A"),

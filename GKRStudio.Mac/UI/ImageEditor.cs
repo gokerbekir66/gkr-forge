@@ -46,7 +46,7 @@ public sealed class ImageEditorWindow : Window
         this.redactMode = redactMode;
         bmp = ImageTools.Load(path);
         tool = redactMode ? Tool.RedactFree : cropMode ? Tool.Crop : Tool.Pen;
-        Title = "GKR Studio — " + System.IO.Path.GetFileName(path);
+        Title = "GKR Forge — " + System.IO.Path.GetFileName(path);
         Icon = Assets.Icon();
         Width = 1100; Height = 760;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;

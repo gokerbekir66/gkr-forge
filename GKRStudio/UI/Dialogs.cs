@@ -23,7 +23,7 @@ public sealed class ParamDialog : Window
     {
         Style = (Style)Application.Current.FindResource("AppWindow");
         Icon = new BitmapImage(new Uri("pack://application:,,,/Assets/app.ico"));
-        Title = "GKR Studio — " + L.T(title);
+        Title = "GKR Forge — " + L.T(title);
         Width = 420;
         SizeToContent = SizeToContent.Height;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -121,7 +121,7 @@ public sealed class RegionPickerWindow : Window
     {
         Style = (Style)Application.Current.FindResource("AppWindow");
         Icon = new BitmapImage(new Uri("pack://application:,,,/Assets/app.ico"));
-        Title = "GKR Studio — " + L.T(title);
+        Title = "GKR Forge — " + L.T(title);
         Width = 960; Height = 680;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Topmost = true;

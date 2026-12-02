@@ -62,7 +62,7 @@ public sealed class App : Application
 {
     public override void Initialize()
     {
-        Name = "GKR Studio"; // macOS menu bar / About (otherwise "Avalonia Application")
+        Name = "GKR Forge"; // macOS menu bar / About (otherwise "Avalonia Application")
         Styles.Add(new FluentTheme());
         AppTheme.Apply(Preferences.Load());
     }
@@ -221,6 +221,12 @@ public static class AppHost
 /// <summary>Colours from settings (theme + accent) and the per-action wheel icons.</summary>
 public static class AppTheme
 {
+    /// <summary>
+    /// Script font (Tangerine, SIL OFL) for the app name and headings only. It has no ş/ğ/İ: those fall back to
+    /// Snell Roundhand (macOS) / Segoe Script (Windows test runs).
+    /// </summary>
+    public static readonly FontFamily TitleFont = new("avares://GKRStudio/Assets/Fonts#Tangerine, Snell Roundhand, Segoe Script");
+
     public static readonly (string Name, string Hex)[] Accents =
     [
         ("Mavi", "#3A5FD9"), ("Aslan turuncusu", "#E8741E"), ("Mor", "#7B4DDB"), ("Yeşil", "#2E9E6A"),
@@ -309,7 +315,7 @@ public static class Ask
         var tcs = new TaskCompletionSource<int>();
         var w = new Window
         {
-            Title = "GKR Studio", Width = 440, SizeToContent = SizeToContent.Height, CanResize = false, Topmost = true,
+            Title = "GKR Forge", Width = 440, SizeToContent = SizeToContent.Height, CanResize = false, Topmost = true,
             WindowStartupLocation = WindowStartupLocation.CenterScreen,
         };
         var panel = new StackPanel { Margin = new Avalonia.Thickness(22), Spacing = 16 };
@@ -383,6 +389,6 @@ public static class Tween
 public static class Assets
 {
     public static WindowIcon? Icon() => OperatingSystem.IsMacOS() ? null : TrayIcon();
-    public static WindowIcon TrayIcon() => new(AssetLoader.Open(new Uri("avares://GKRStudio/Assets/logo.png")));
+    public static WindowIcon TrayIcon() => new(AssetLoader.Open(new Uri("avares://GKRStudio/Assets/tray.png"))); // simple mark: readable at menu-bar size
     public static Avalonia.Media.Imaging.Bitmap Logo() => new(AssetLoader.Open(new Uri("avares://GKRStudio/Assets/logo.png")));
 }

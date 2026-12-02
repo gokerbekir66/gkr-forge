@@ -23,7 +23,7 @@ public sealed record UpdateInfo(Version Version, string Notes, string Url, strin
 public static class Updater
 {
     /// <summary>Default feed address (empty = not configured; can be set in Settings).</summary>
-    public const string DefaultFeed = "https://github.com/gokerbekir66/gkrstudio-releases/releases/latest/download/update.json";
+    public const string DefaultFeed = "https://github.com/gokerbekir66/gkr-forge/releases/latest/download/update.json";
 
     /// <summary>SubjectPublicKeyInfo (base64) of the release signing key.</summary>
     public const string PublicKey = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdT/QQqAsLsNfXmCH+h1Yzs4eoOGcEvplexTIqSCFSNpAhfr2Us4LwdQtbL9Wx+zBjwwpFbi3DU6XKv1eOTPuog==";
@@ -50,7 +50,8 @@ public static class Updater
         return c;
     }
 
-    public static string FeedFrom(Preferences p) => string.IsNullOrWhiteSpace(p.UpdateFeed) ? DefaultFeed : p.UpdateFeed.Trim();
+    public static string FeedFrom(Preferences p) =>
+        string.IsNullOrWhiteSpace(p.UpdateFeed) ? DefaultFeed : p.UpdateFeed.Trim().Replace("/gkrstudio-releases/", "/gkr-forge/"); // repository renamed in 1.3.12
 
     /// <summary>Returns the newer version for this platform, or null when up to date.</summary>
     public static async Task<UpdateInfo?> CheckAsync(string feed, CancellationToken ct = default)
@@ -190,11 +191,14 @@ public static class Updater
         }
         else
         {
-            string newApp = Directory.EnumerateDirectories(staging, "GKR Studio.app", SearchOption.AllDirectories).FirstOrDefault()
-                            ?? throw new InvalidOperationException("Paket içinde GKR Studio.app yok.");
-            string bundle = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", ".."));
-            if (!bundle.EndsWith(".app", StringComparison.OrdinalIgnoreCase))
+            string newApp = Directory.EnumerateDirectories(staging, "*.app", SearchOption.AllDirectories)
+                                .FirstOrDefault(d => Path.GetFileName(d) is "GKR Forge.app" or "GKR Studio.app")
+                            ?? throw new InvalidOperationException("Paket içinde GKR Forge.app yok.");
+            string current = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", ".."));
+            if (!current.EndsWith(".app", StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("Uygulama bir .app paketinden çalışmıyor; elle güncelleyin.");
+            // the installed bundle takes the package's name ("GKR Studio.app" → "GKR Forge.app" after the rename)
+            string bundle = Path.Combine(Path.GetDirectoryName(current)!, Path.GetFileName(newApp));
             string script = Path.Combine(staging, "apply-update.sh");
             string log = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library", "Logs", "GKRStudio-update.log");
             Directory.CreateDirectory(Path.GetDirectoryName(log)!);
@@ -207,18 +211,18 @@ public static class Updater
                 exec >> "{log}" 2>&1
                 # a launchctl-submitted job is restarted when it exits; the staging folder is gone after one run
                 if [ ! -d "{staging}" ]; then launchctl remove "{label}" 2>/dev/null; exit 0; fi
-                echo "=== GKR Studio update $(date '+%F %T') pid={pid} ==="
+                echo "=== GKR Forge update $(date '+%F %T') pid={pid} ==="
                 i=0
                 while kill -0 {pid} 2>/dev/null; do sleep 0.5; i=$((i + 1)); if [ $i -gt 240 ]; then kill -9 {pid} 2>/dev/null; fi; done
                 # sign while still in the staging folder: macOS may forbid changing a bundle inside /Applications
                 if [ -f "{newApp}/Contents/Resources/finish-install.sh" ]; then
                   /bin/bash "{newApp}/Contents/Resources/finish-install.sh" "{newApp}" --sign-only
                 fi
-                rm -rf "{bundle}.old"
-                if mv "{bundle}" "{bundle}.old" && mv "{newApp}" "{bundle}"; then
-                  rm -rf "{bundle}.old"; echo "bundle replaced"
+                rm -rf "{current}.old"
+                if mv "{current}" "{current}.old" && mv "{newApp}" "{bundle}"; then
+                  rm -rf "{current}.old"; echo "bundle replaced: {bundle}"
                 else
-                  echo "could not replace the bundle"; [ -d "{bundle}" ] || mv "{bundle}.old" "{bundle}"
+                  echo "could not replace the bundle"; [ -d "{bundle}" ] || mv "{current}.old" "{current}"
                 fi
                 if [ -f "{bundle}/Contents/Resources/finish-install.sh" ]; then
                   /bin/bash "{bundle}/Contents/Resources/finish-install.sh" "{bundle}" {mode}

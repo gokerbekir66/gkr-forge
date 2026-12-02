@@ -50,7 +50,7 @@ public sealed class ImageEditorWindow : Window
         bmp = ImageTools.Load(path);
         Style = (Style)Application.Current.FindResource("AppWindow");
         Icon = new BitmapImage(new Uri("pack://application:,,,/Assets/app.ico"));
-        Title = "GKR Studio — " + System.IO.Path.GetFileName(path);
+        Title = "GKR Forge — " + System.IO.Path.GetFileName(path);
         Width = 1100; Height = 760;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
@@ -307,7 +307,7 @@ public sealed class ImageEditorWindow : Window
         Dispatcher.InvokeAsync(() =>
         {
             try { Commit(ImageTools.Redact(source, area, style)); }
-            catch (Exception ex) { MessageBox.Show(this, ex.Message, "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Error); }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Error); }
             finally { busy.Visibility = Visibility.Collapsed; ClearOverlay(); }
         }, System.Windows.Threading.DispatcherPriority.Background);
     }
@@ -393,14 +393,14 @@ public sealed class ImageEditorWindow : Window
             ImageTools.Save(bmp, ext, output);
             status.Text = L.T("Kaydedildi: ") + System.IO.Path.GetFileName(output);
             status.Foreground = (Brush)FindResource("Ok");
-            if (MessageBox.Show(this, L.F("Kaydedildi:\n{0}\n\nKlasörde gösterilsin mi?", output), "GKR Studio", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+            if (MessageBox.Show(this, L.F("Kaydedildi:\n{0}\n\nKlasörde gösterilsin mi?", output), "GKR Forge", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
                 Process.Start(new ProcessStartInfo("explorer.exe") { ArgumentList = { "/select,", output } });
             undo.Clear();
             undoButton.IsEnabled = false;
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "GKR Studio", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, ex.Message, "GKR Forge", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }

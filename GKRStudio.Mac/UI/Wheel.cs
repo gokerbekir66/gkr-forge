@@ -96,7 +96,7 @@ public sealed class WheelVisual : Canvas
         Children.Add(hub);
 
         var center = new StackPanel { Width = 150, IsHitTestVisible = false };
-        center.Children.Add(new TextBlock { Text = title, Foreground = textBrush, FontSize = 17, FontWeight = FontWeight.SemiBold, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap });
+        center.Children.Add(new TextBlock { Text = title, Foreground = textBrush, FontFamily = AppTheme.TitleFont, FontSize = 32, FontWeight = FontWeight.Bold, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap });
         if (!string.IsNullOrEmpty(subtitle))
             center.Children.Add(new TextBlock { Text = subtitle, Foreground = mutedBrush, FontSize = 11, Margin = new Thickness(0, 3, 0, 0), TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, MaxHeight = 46 });
         center.Measure(new Avalonia.Size(150, double.PositiveInfinity));
@@ -472,7 +472,7 @@ public sealed class WheelWindow : Window
         ShowLevel((title, subtitle, actions), animate: false);
 
         Content = root;
-        Title = "GKR Studio";
+        Title = "GKR Forge";
         SystemDecorations = SystemDecorations.None;
         TransparencyLevelHint = [WindowTransparencyLevel.Transparent];
         Background = Brushes.Transparent;
