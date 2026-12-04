@@ -30,5 +30,6 @@ Their license texts are in `tools/LISANSLAR.txt` and `tools/FFmpeg-LICENSE.txt` 
 
 ## Downloaded on request
 
+- Background remover model: IS-Net general use (DIS project, Xuebin Qin et al., Apache-2.0, https://github.com/xuebinqin/DIS), ONNX build from rembg (MIT, https://github.com/danielgatis/rembg). Downloaded only the first time you remove a background; a copy is kept in this repository's "models-1" release.
 - Offline translation language packs: OPUS-MT models from the Helsinki-NLP project (CC-BY 4.0), downloaded only when you choose a language pair in Settings.
 - Optional on macOS: tesseract (Apache-2.0) and LibreOffice (MPL-2.0), installed by you with Homebrew.

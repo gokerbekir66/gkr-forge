@@ -99,6 +99,9 @@ public static class ActionFlow
                     new ChoiceField("background", "Arka plan", ["Beyaz", "Siyah", "Gri", "Mavi degrade", "Gün batımı", "Şeffaf"], 3),
                     new TextField("radius", "Köşe yuvarlaklığı (%)", "4"),
                     new ChoiceField("shadow", "Gölge", ["Var", "Yok"]));
+            case "img:nobg":
+                if (!BackgroundRemover.Installed && MessageBox.Show(BackgroundRemover.DownloadNotice, "GKR Forge", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return null;
+                return new();
             case "img:redact":
             {
                 var bmp = ImageTools.Load(first);

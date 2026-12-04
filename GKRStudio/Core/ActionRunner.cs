@@ -67,6 +67,7 @@ public static class ActionRunner
                 {
                     "img:qr" or "pdf:qr" => await QrTools.ScanAsync(input, log, ct),
                     "img:ocr" => await OcrTools.ImageAsync(input, log, ct),
+                    "img:nobg" => await BackgroundRemover.RunAsync(input, FileFrac, log, ct),
                     "tr:translate" => await TranslateTools.RunAsync(input, job.Opts["from"], job.Opts["to"], FileFrac, log, ct),
                     "pdf:ocr" or "pdf:ocrclean" => await OcrTools.PdfAsync(input, job.Opts.GetValueOrDefault("range") == "Belirli sayfalar" ? job.Opts.GetValueOrDefault("pages") : null,
                         job.Opts.GetValueOrDefault("text") == "PDF + metin (.txt)", clean: id == "pdf:ocrclean", FileFrac, log, ct),

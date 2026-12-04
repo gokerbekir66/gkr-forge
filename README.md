@@ -94,6 +94,7 @@ FFmpeg (GPL), yt-dlp and Deno are bundled in the Windows and macOS packages, so 
 
 | Version | Changes |
 |---|---|
+| 1.3.13 | New: **Remove background** (Tools wheel for photos) — offline AI, saves a transparent PNG; the model (~179 MB) is downloaded once |
 | 1.3.12 | GKR Studio is now **GKR Forge** (by GKR Studio): new name, new icon in red and yellow, handwritten headings (Tangerine font). macOS: the app is now GKR Forge.app (install once with the command above) |
 | 1.3.11 | Redact right in the open image: draw any shape (or a rectangle), pick blur / pixelate / black, applied instantly with undo — no separate progress window |
 | 1.3.10 | OCR detects the text's language and uses the matching recognizer, else the app language |

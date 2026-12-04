@@ -136,6 +136,30 @@ public static class ImageTools
 
     // ---------- load / save ----------
 
+    /// <summary>Straight (not premultiplied) BGRA pixels of an image, EXIF orientation applied.</summary>
+    public static Task<(int W, int H, byte[] Bgra)> ReadPixelsAsync(string path) => Task.Run(() =>
+    {
+        using var src = Load(path);
+        var info = new SKImageInfo(src.Width, src.Height, SKColorType.Bgra8888, SKAlphaType.Unpremul);
+        var bgra = new byte[src.Width * src.Height * 4];
+        var handle = System.Runtime.InteropServices.GCHandle.Alloc(bgra, System.Runtime.InteropServices.GCHandleType.Pinned);
+        try
+        {
+            using var image = SKImage.FromBitmap(src);
+            if (!image.ReadPixels(info, handle.AddrOfPinnedObject(), src.Width * 4, 0, 0)) throw new InvalidOperationException("Görsel okunamadı.");
+        }
+        finally { handle.Free(); }
+        return (src.Width, src.Height, bgra);
+    });
+
+    /// <summary>Writes straight BGRA pixels as a PNG with transparency.</summary>
+    public static Task WritePngAsync(int w, int h, byte[] bgra, string output) => Task.Run(() =>
+    {
+        using var bmp = new SKBitmap(new SKImageInfo(w, h, SKColorType.Bgra8888, SKAlphaType.Unpremul));
+        System.Runtime.InteropServices.Marshal.Copy(bgra, 0, bmp.GetPixels(), bgra.Length);
+        Save(bmp, "png", output);
+    });
+
     /// <summary>Decodes an image (first frame) with EXIF orientation applied.</summary>
     public static SKBitmap Load(string path)
     {

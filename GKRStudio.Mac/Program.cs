@@ -283,7 +283,7 @@ public static class AppTheme
             "group:convert" => "🔁", "group:tools" => "🧰", "group:actions" => "⚡",
             Catalog.PickFiles => "📂", Catalog.OpenSettings => "⚙",
             "img:jpeg" or "av:compress" or "pdf:compress" => "🗜", "img:strip" or "av:strip" or "pdf:strip" => "🧹",
-            "img:adjust" => "◐", "img:markup" => "✏", "img:frame" => "🎨", "img:crop" or "av:trim" => "✂", "av:crop" => "🔲",
+            "img:adjust" => "◐", "img:markup" => "✏", "img:frame" => "🎨", "img:nobg" => "🪄", "img:crop" or "av:trim" => "✂", "av:crop" => "🔲",
             "img:redact" or "av:redact" => "🙈", "img:qr" or "pdf:qr" => "▦", "img:ocr" or "pdf:ocr" => "🔤", "tr:translate" => "🌐",
             "av:mute" => "🔇", "av:speed" => "⏩", "av:frame" => "📸", "av:split" or "pdf:split" => "➗", "av:merge" or "pdf:merge" => "🔗",
             "av:loudnorm" => "🔊", "av:visualize" => "〰", "av:channels" => "🎧", "av:bleep" => "📢", "pdf:organize" => "📑",

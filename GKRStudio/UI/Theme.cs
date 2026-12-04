@@ -87,6 +87,7 @@ public static class Icons
             case "img:adjust": return "◐";
             case "img:markup": return "✏";
             case "img:frame": return "🎨";
+            case "img:nobg": return "🪄";
             case "img:crop" or "av:trim": return "✂";
             case "av:crop": return "🔲";
             case "img:redact" or "av:redact": return "🙈";

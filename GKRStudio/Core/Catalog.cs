@@ -160,6 +160,7 @@ public static class Catalog
                     A("img:strip", "Metadata", "Metadata kaldır"),
                     A("img:adjust", "Fotoğrafı düzenle", "Boyut, döndür, yansıt, renk"),
                     A("img:markup", "İşaretle", "Kalem, şekil, ok, metin"),
+                    A("img:nobg", "Arka planı sil", "Arka planı kaldır (şeffaf PNG)"),
                     A("img:frame", "Arka plan ekle", "Çerçeve / arka plan ekle"),
                     A("img:crop", "Kırp", "Görseli kırp"),
                     A("img:redact", "Sansürle", "Alanı gizle (blur / piksel / siyah)"),

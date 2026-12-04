@@ -141,6 +141,24 @@ public static class ImageTools
         return ext is "png" or "jpg" or "bmp" or "tif" or "gif" ? ext : "png";
     }
 
+    /// <summary>Straight (not premultiplied) BGRA pixels of an image, EXIF orientation applied.</summary>
+    public static Task<(int W, int H, byte[] Bgra)> ReadPixelsAsync(string path) => Sta.Run(() =>
+    {
+        var src = new FormatConvertedBitmap(Load(path), PixelFormats.Bgra32, null, 0);
+        int w = src.PixelWidth, h = src.PixelHeight;
+        var bgra = new byte[w * h * 4];
+        src.CopyPixels(bgra, w * 4, 0);
+        return (w, h, bgra);
+    });
+
+    /// <summary>Writes straight BGRA pixels as a PNG with transparency.</summary>
+    public static Task WritePngAsync(int w, int h, byte[] bgra, string output) => Sta.Run(() =>
+    {
+        var bmp = BitmapSource.Create(w, h, 96, 96, PixelFormats.Bgra32, null, bgra, w * 4);
+        Save(bmp, "png", output);
+        return true;
+    });
+
     /// <summary>Decodes the first frame (GIF: first frame) and applies EXIF orientation.</summary>
     public static BitmapSource Load(string path)
     {

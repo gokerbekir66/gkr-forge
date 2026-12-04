@@ -150,6 +150,9 @@ public static class ActionFlow
                 return await ParamDialog.Ask("Arka plan ekle", "Kenar boşluğu ve köşe, görselin kısa kenarına göre yüzde.",
                     new TextField("padding", "Kenar boşluğu (%)", "8"), new ChoiceField("background", "Arka plan", ["Beyaz", "Siyah", "Gri", "Mavi degrade", "Gün batımı", "Şeffaf"], 3),
                     new TextField("radius", "Köşe yuvarlaklığı (%)", "4"), new ChoiceField("shadow", "Gölge", ["Var", "Yok"]));
+            case "img:nobg":
+                if (!BackgroundRemover.Installed && !await Confirm.Ask(BackgroundRemover.DownloadNotice)) return null;
+                return new();
             case "img:redact":
             {
                 var region = await RegionPicker.PickImage(first, "Gizlenecek alanı seçin", "Fareyle sürükleyerek yüz, plaka veya yazıyı çizin.");
